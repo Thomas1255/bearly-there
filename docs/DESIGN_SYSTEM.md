@@ -83,6 +83,8 @@ The boards were created with the built-in image generation tool. Each prompt com
 
 The [Window Seat illustration](../assets/window-seat.png) is bundled with the welcome and Today screens. It was adapted from the approved Window Seat concept board using the built-in image generation tool.
 
+Show the illustration inside a width-driven 16:9 frame so the bear’s face and scarf stay in view. On Today, place the greeting above the frame and use a full-width plum action for the next step. Show the completed challenge title and its honeycomb cell when the user returns.
+
 <details>
 <summary>Prototype illustration prompt</summary>
 

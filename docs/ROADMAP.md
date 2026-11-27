@@ -34,6 +34,8 @@ The Window Seat preview shows the welcome, starting preferences, one curated sug
 
 During review, check how quickly you can tell what to do, how easy it is to choose a smaller step, and whether revisiting the memory feels worthwhile.
 
+The Phase 3 baseline passed GitHub’s tests, bundle exports, Android debug build, and iOS simulator build. The Today layout follow-up passed lint, type checking, 10 tests, and both local bundle exports. The revised screen still needs a visual check on a phone. [Phase 3 baseline verification](https://github.com/Thomas1255/bearly-there/actions/runs/46072170193)
+
 ## Phase 4 pending approval
 
 Expand the reviewed challenge library and learning paths. Refine how suggestions, swaps, and difficulty choices work across days and journeys.

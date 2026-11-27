@@ -6,13 +6,14 @@ import { colors, controls, spacing, typography } from '../theme/window-seat';
 type ActionAppearance = {
   label: string;
   variant?: 'primary' | 'outline' | 'quiet';
+  fullWidth?: boolean;
 };
 
 type ActionProps = ActionAppearance & {
   disabled?: boolean;
 } & ({ href: Href; onPress?: never } | { href?: never; onPress: () => void });
 
-function Action({ href, label, variant = 'primary', disabled, onPress }: ActionProps) {
+function Action({ href, label, variant = 'primary', fullWidth, disabled, onPress }: ActionProps) {
   const control = (
     <Pressable
       accessibilityRole={href ? 'link' : 'button'}
@@ -22,6 +23,7 @@ function Action({ href, label, variant = 'primary', disabled, onPress }: ActionP
       style={({ pressed }) => [
         styles.link,
         styles[variant],
+        fullWidth ? styles.fullWidth : null,
         pressed || disabled ? styles.muted : null,
       ]}>
       <Text style={[styles.label, variant === 'primary' ? styles.primaryLabel : styles.quietLabel]}>
@@ -49,6 +51,9 @@ const styles = StyleSheet.create({
     borderRadius: controls.radius,
     paddingHorizontal: spacing.medium,
     paddingVertical: spacing.small,
+  },
+  fullWidth: {
+    alignSelf: 'stretch',
   },
   primary: {
     backgroundColor: colors.action,

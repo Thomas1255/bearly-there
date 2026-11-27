@@ -28,6 +28,12 @@ describe('app navigation', () => {
     await renderRouter('./src/app');
 
     expect(await screen.findByRole('header', { name: 'Good to see you.' })).toBeVisible();
+    expect(screen.getByTestId('window-seat-frame')).toHaveStyle({ width: '100%', aspectRatio: 16 / 9 });
+    expect(screen.getByLabelText('A blue bear wearing a rust scarf sits beside a rainy window.')).toHaveStyle({
+      position: 'absolute',
+      width: '100%',
+      height: '100%',
+    });
 
     await fireEvent.press(screen.getByLabelText('Journeys'));
 
@@ -107,6 +113,10 @@ describe('the local challenge loop', () => {
     await testRouter.back();
     expect(screen).toHavePathname('/honeycomb');
     expect(screen.getByRole('tab', { name: 'Comb', selected: true })).toBeVisible();
+    await fireEvent.press(screen.getByLabelText('Today'));
+    expect(screen.getByRole('header', { name: 'Practice the question on your own' })).toBeVisible();
+    await fireEvent.press(screen.getByRole('link', { name: 'View memory' }));
+    expect(screen.getByText('Easier than expected')).toBeVisible();
   });
 
   it('keeps a step open after a failed save and records an attempt in the list on retry', async () => {

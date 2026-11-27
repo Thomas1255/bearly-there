@@ -5,11 +5,11 @@ import { colors, controls } from '../../theme/window-seat';
 
 export function WindowScene() {
   return (
-    <View style={styles.frame}>
+    <View style={styles.frame} testID="window-seat-frame">
       <Image
         style={styles.illustration}
         source={windowSeat}
-        resizeMode="cover"
+        resizeMode="contain"
         alt="A blue bear wearing a rust scarf sits beside a rainy window."
       />
     </View>
@@ -18,12 +18,17 @@ export function WindowScene() {
 
 const styles = StyleSheet.create({
   frame: {
+    width: '100%',
+    aspectRatio: 16 / 9,
     backgroundColor: colors.rain,
     borderRadius: controls.radius,
     overflow: 'hidden',
   },
   illustration: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
     width: '100%',
-    aspectRatio: 1.94,
+    height: '100%',
   },
 });

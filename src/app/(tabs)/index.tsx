@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { ActionButton, ActionLink } from '../../components/ActionLink';
 import { BodyText, Heading, Screen } from '../../components/Screen';
 import { challengeById, challengeDuration, journeys, suggestChallenge } from '../../features/prototype/fixtures';
+import { MemoryTile } from '../../features/prototype/MemoryTile';
 import { SaveNotice } from '../../features/prototype/PreferenceFields';
 import { checkInOn, isExperience, openStep, previousOpenStep } from '../../features/prototype/progress';
 import { usePrototype } from '../../features/prototype/PrototypeProvider';
@@ -28,20 +29,35 @@ export default function TodayScreen() {
   }
 
   return (
-    <Screen title="Good to see you." lead={<WindowScene />}>
+    <Screen title="Good to see you.">
+      <WindowScene />
       {step?.status === 'skipped' ? (
         <BodyText>All good. Take the day at your pace.</BodyText>
-      ) : isExperience(step) ? (
+      ) : isExperience(step) && challenge ? (
         <View style={styles.panel}>
-          <Heading section>{step.status === 'completed' ? 'Today’s step is saved.' : 'You gave it a try.'}</Heading>
-          <ActionLink href={{ pathname: '/memory/[day]', params: { day: step.day } }}
-            variant="outline" label="View today’s step" />
+          <View style={styles.savedStep}>
+            {step.status === 'completed' ? <MemoryTile journey={challenge.journey} compact /> : null}
+            <View style={styles.savedCopy}>
+              <BodyText tone="label">{step.status === 'completed' ? 'Completed' : 'Attempt saved'}</BodyText>
+              <Heading section>{challenge.title}</Heading>
+            </View>
+          </View>
+          <ActionLink
+            href={{ pathname: '/memory/[day]', params: { day: step.day } }}
+            label={step.status === 'completed' ? 'View memory' : 'View attempt'}
+            fullWidth
+          />
         </View>
       ) : challenge ? (
         <View style={styles.panel}>
           <BodyText tone="label">{journeys[challenge.journey].name} · {challengeDuration(challenge)}</BodyText>
           <Heading section>{challenge.title}</Heading>
-          <ActionButton label={step ? 'Return to your step' : 'View challenge'} onPress={() => void viewStep()} disabled={saving} />
+          <ActionButton
+            label={step ? 'Return to your step' : 'View challenge'}
+            onPress={() => void viewStep()}
+            disabled={saving}
+            fullWidth
+          />
         </View>
       ) : null}
       <SaveNotice />
@@ -53,6 +69,9 @@ export default function TodayScreen() {
             label="Return to previous step" variant="outline" />
         </View>
       ) : null}
+      <View style={styles.settings}>
+        <ActionLink href="/settings" label="Settings" variant="quiet" />
+      </View>
     </Screen>
   );
 }
@@ -66,10 +85,22 @@ const styles = StyleSheet.create({
     padding: spacing.medium,
     gap: spacing.control,
   },
+  savedStep: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.control,
+  },
+  savedCopy: {
+    flex: 1,
+    gap: spacing.tight,
+  },
   previous: {
     borderTopWidth: 1,
     borderTopColor: colors.divider,
     paddingTop: spacing.medium,
     gap: spacing.control,
+  },
+  settings: {
+    alignItems: 'center',
   },
 });

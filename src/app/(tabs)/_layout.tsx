@@ -1,7 +1,6 @@
 import { Tabs } from 'expo-router';
 import { StyleSheet, Text } from 'react-native';
 
-import { ActionLink } from '../../components/ActionLink';
 import { colors, controls, spacing, typography } from '../../theme/window-seat';
 
 type TabLabelProps = {
@@ -15,10 +14,6 @@ function TabLabel({ children, focused }: TabLabelProps) {
       {children}
     </Text>
   );
-}
-
-function SettingsLink() {
-  return <ActionLink href="/settings" label="Settings" variant="quiet" />;
 }
 
 export default function TabLayout() {
@@ -39,8 +34,7 @@ export default function TabLayout() {
         options={{
           title: 'Today',
           tabBarAccessibilityLabel: 'Today',
-          headerRight: SettingsLink,
-          headerRightContainerStyle: styles.headerRight,
+          headerTitleAlign: 'left',
         }}
       />
       <Tabs.Screen
@@ -59,11 +53,8 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.canvas,
   },
-  headerRight: {
-    paddingEnd: spacing.small,
-  },
   tabBar: {
-    backgroundColor: colors.canvas,
+    backgroundColor: colors.paper,
     borderTopColor: colors.divider,
   },
   tabItem: {
@@ -77,9 +68,14 @@ const styles = StyleSheet.create({
     ...typography.label,
     color: colors.secondaryText,
     textAlign: 'center',
+    paddingHorizontal: spacing.small,
+    paddingVertical: spacing.tight,
+    borderRadius: controls.radius,
+    overflow: 'hidden',
   },
   activeLabel: {
     color: colors.action,
+    backgroundColor: colors.plumWash,
     fontWeight: '700',
   },
 });

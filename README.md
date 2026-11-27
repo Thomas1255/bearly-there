@@ -4,9 +4,9 @@ A little braver. A little better. One day at a time.
 
 Bearly There is a mobile app in planning. A bear companion suggests small real-world challenges, and a growing honeycomb records the experiences you choose to complete.
 
-## Phase 1 design review
+## Phase 1 design
 
-Compare the three [art directions and draft design tokens](docs/DESIGN_SYSTEM.md). Walk through the example challenge in the [first-run wireframes](docs/design/FIRST_RUN.md).
+Window Seat is the selected art direction. See the [design system](docs/DESIGN_SYSTEM.md#window-seat) and walk through the example challenge in the [first-run wireframes](docs/design/FIRST_RUN.md).
 
 ## Phase 0 review
 

@@ -1,6 +1,6 @@
 # First-run wireframes
 
-Phase 1 interaction draft. The flow uses Connect as the first example, defaults to a gentle five-minute window, and offers a challenge preview before sign-in. The screens below establish the order of information and actions for any of the proposed art directions.
+Phase 1 interaction draft for [Window Seat](../DESIGN_SYSTEM.md#window-seat). The flow uses Connect as the first example, defaults to a gentle five-minute window, and offers a challenge preview before sign-in. The wireframes establish the reading order and control placement.
 
 ## 1. Choose a starting point
 
@@ -24,6 +24,8 @@ Phase 1 interaction draft. The flow uses Connect as the first example, defaults 
 ```
 
 The user selects a journey. The next screen starts with gentle and five minutes selected. They can continue with those defaults or change them. Use the same choices in Settings. Keep the welcome and onboarding separate from the main tabs until the first suggestion is ready.
+
+Use a small window vignette on the journey screen. Render the journey names and descriptions as plum or dark ink on ivory. Leave room for text scaling and wrapped descriptions.
 
 ## 2. See the challenge and step away
 
@@ -55,6 +57,8 @@ The user selects a journey. The next screen starts with gentle and five minutes 
 - Opening details is enough to return later. Show “Finish a previous step” with its title on Today when the latest unfinished step is from a prior day. The new suggestion remains available.
 - **I did it** and **I tried** are equally prominent. The first logged outcome opens **Keep your progress**, with **Sign in** and **Later**. Later keeps the outcome as a draft on this device and adds **Finish saving** on Today. If the save fails, keep the draft and show **Try again**. Show “Step saved” and award honey only after the save succeeds.
 
+Today uses a short, rain-blue collage with the bear beside a window. Place the challenge underneath on ivory, with the “View challenge” action in plum. On the details screen, give the instruction the first reading position after the title and time.
+
 ## 3. See the result and revisit a memory
 
 ```text
@@ -76,6 +80,8 @@ The user selects a journey. The next screen starts with gentle and five minutes 
 ```
 
 The outcome screen offers **Done** immediately. Reflection opens a small form with a private prompt, **Save reflection**, and **Cancel**. An attempt uses “You gave it a try,” shows the same honey reward, and offers **View activity** to open the List view. A list row identifies the challenge, journey, date, and whether it was completed or attempted. A cell or list row opens the same memory detail. For an empty history, use “Your experiences will appear here” with a return link to Today.
+
+Keep the bear’s reaction to a small portrait. In the comb, give the selected amber or rain-blue cell a plum outline and place its memory summary on the ivory surface below.
 
 ## Screen structure
 

@@ -1,38 +1,38 @@
 # Bearly There design system
 
-Phase 1 review draft. Each concept uses the same Connect challenge, “Ask one small question,” so the bear, screen hierarchy, and memory treatment can be compared directly. The boards emphasize the smaller option for the comparison. The [first-run wireframes](design/FIRST_RUN.md) show the full set of actions.
-
-## Woodland Storybook
-
-![Woodland Storybook board with a cinnamon bear in a woodland clearing, a bookish challenge screen, and pressed beeswax memory cells](design/woodland-storybook.png)
-
-Warm cream, painted gouache, and pine-green controls. The bear is a patient, slightly wry companion with a broad muzzle and moss neckerchief. Keep the illustration to a quiet vignette above the challenge or beside the outcome. The honeycomb looks like a small cluster of pressed wax, with a speech mark or leaf cut into each piece.
-
-**Trade-off.** It makes the bear and honeycomb feel like parts of the same world. The typography and restrained character poses should keep it comfortable for adults.
-
-## Trail Field Guide
-
-![Trail Field Guide board with a black bear rendered as a linocut, a field-guide challenge screen, and embossed honeycomb stamps](design/trail-field-guide.png)
-
-Bone paper, spruce ink, sparse contour lines, and rust-orange accents. The satchel-wearing bear is curious and practical. The screen uses strong editorial rules and the honeycomb gathers ink stamps like marks in a field notebook.
-
-**Trade-off.** Its crisp shapes and stark palette can read well at a glance. Show familiar places such as a kitchen or a bus stop alongside woodland art so Connect and Grow feel at home in this direction.
+The product owner chose Window Seat in Phase 1. Use it as the visual baseline for the prototype. The [first-run wireframes](design/FIRST_RUN.md) show how the illustration, challenge actions, and honeycomb fit together.
 
 ## Window Seat
 
 ![Window Seat board with a slate-blue bear by a rainy window, a warm ivory challenge screen, and translucent amber and blue honeycomb cells](design/window-seat.png)
 
-Cut-paper shapes, rain blue, warm ivory, and plum. The scarf-wearing bear is a quiet observer who makes familiar places feel worth exploring. Pair flat plum controls with a small collage, and let the honeycomb catch light like a growing collection of colored glass.
+Cut-paper shapes, rain blue, warm ivory, and plum. The slate-blue bear wears a rust scarf and is a quiet observer who makes familiar places feel worth exploring. Use compact vignettes in everyday settings, with flat plum controls and live text on a quiet ivory surface. The honeycomb catches light like a growing collection of amber and rain-blue glass.
 
-**Trade-off.** The everyday settings work naturally for small independent steps. Keep the cell outlines and symbols opaque so the glass treatment remains legible.
+**At small sizes.** Keep the bear’s broad silhouette, pale muzzle, and scarf readable. Use simple opaque symbols and a solid selection outline on the honeycomb. Reserve paper grain for illustrations and the glass effect for cell interiors.
 
-**Recommendation.** Start with Woodland Storybook. The warm bear, quiet page, and wax memories tie the daily suggestion to the honeycomb with the least explanation. Use a restrained adult-facing serif and a compact bear vignette so the task stays easy to find.
+## Other concepts considered
+
+The original boards use the same challenge and emphasize its smaller option for comparison.
+
+### Woodland Storybook
+
+![Woodland Storybook board with a cinnamon bear in a woodland clearing, a bookish challenge screen, and pressed beeswax memory cells](design/woodland-storybook.png)
+
+Warm cream, painted gouache, and pine-green controls. The bear is a patient, slightly wry companion with a broad muzzle and moss neckerchief. The honeycomb uses pressed wax with engraved memory symbols.
+
+### Trail Field Guide
+
+![Trail Field Guide board with a black bear rendered as a linocut, a field-guide challenge screen, and embossed honeycomb stamps](design/trail-field-guide.png)
+
+Bone paper, spruce ink, sparse contour lines, and rust-orange accents. The satchel-wearing bear is curious and practical. The screen uses strong editorial rules and the honeycomb gathers ink stamps like marks in a field notebook.
 
 ## Companion and voice
 
 The bear is observant and quietly funny. A greeting can be as short as “One question is plenty.” For an easier step, “Try it out loud first.” On a return after time away, “Good to see you. Want a little step today?” The bear responds to what the person chose, especially when they make a step smaller or decide to try again. Save dialogue for a greeting, a helpful nudge, or a response to an outcome. The same base poses should read clearly as a small greeting, listening, and a subdued celebration.
 
 ## Draft tokens
+
+Use the Window Seat row as the prototype baseline. Try Instrument Sans for headings and the platform sans-serif for body copy and controls. The other rows record the concept palettes.
 
 | Direction | Canvas | Ink | Secondary text | Primary action | Illustration accent | Candidate typography |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -54,14 +54,15 @@ Use the canvas color for text on the solid primary action. Calculated flat-color
 
 - **Form.** Use a point-up hexagonal SVG layout. Start the first completed experience at the origin and append to an adjacent edge position using a consistent order. Store a stable cell position as the collection grows, so syncing or revisiting it preserves the map. Draw the irregular outer edge using the outline of the cells earned so far.
 - **Meaning.** Use a speech mark for Connect, a sprout for Grow, and a compass for Explore. Each selected cell gets an outline and a summary with the challenge title, journey, and date. Store attempts in the List view alongside completions. The visual and list views open the same memory details.
+- **Window Seat finish.** Use amber (`#DB9D49`) and rain blue (`#A6BECF`) for the cell faces, ink (`#332333`) for symbols, and plum (`#572643`) for the selected border. Keep the contrast of those marks over the lightest and darkest parts of the cell texture. Journey icons and labels carry the meaning.
 - **Interaction.** Show a readable neighborhood around the selected cell on small screens. Offer labeled **Older** and **Newer** controls when there are more experiences than fit, with the chronological **List** available without a gesture. Center on the latest completed experience by default and keep selection when opening and returning from a detail.
 - **Prototype plan.** Use SVG for stable cell geometry and style. Test native touch and accessibility targets over the shapes on both platforms. Label targets with the challenge, journey, and date, and keep the selected state available to VoiceOver and TalkBack. Verify empty, single-cell, and large collections, plus narrow screens, large text, and reduced motion.
 
-## Review
+## Prototype review
 
-Compare the three boards for adult tone, how quickly the challenge reads, and which memory treatment feels worth revisiting. Then read the first-run wireframes as a new user taking the smaller step. Follow that step through **I tried**, **Later**, and **Finish saving**. Read the completion path separately and check that the comb and List lead to the same completed memory.
+Read the first-run wireframes as a new user taking the smaller step. Follow that step through **I tried**, **Later**, and **Finish saving**. For a completed challenge, check that the comb and List lead to the same memory.
 
-The decisions for this review are the art direction and whether the five-minute default, sign-in on first save, and private attempt history fit the experience. Phase 2 begins with a separate approval after these design decisions. [Development roadmap](ROADMAP.md)
+The five-minute default, sign-in on first save, and private attempt history remain working assumptions for the prototype. Phase 2 is pending separate approval. [Development roadmap](ROADMAP.md)
 
 <details>
 <summary>Concept board prompts</summary>

@@ -2,7 +2,9 @@
 
 The Phase 2 foundation uses Expo SDK 58, Expo Router, React Native 0.88, and strict TypeScript. The npm lockfile pins the tested package versions. Routes live under `src/app` with shared components and Window Seat tokens outside the route tree.
 
-Use Expo’s generated native projects from `app.json`. The first preview runs without accounts, backend services, or environment variables. It uses the system typeface. Instrument Sans and illustrated Window Seat scenes are planned for the visual prototype.
+Use Expo’s generated native projects from `app.json`. The preview runs without accounts, backend services, or environment variables. Phase 3 loads one bundled Instrument Sans weight for headings and uses system text for reading and controls.
+
+The prototype uses curated fixtures and versioned, device-local AsyncStorage. Each calendar date has at most one saved step. Changing the step preserves that date, and a completed or attempted step closes it. The latest unfinished step from a previous date stays reachable from Today. The app confirms an outcome after its local write succeeds. Reflection uses optional presets. The honeycomb previews one selected completed memory and the List view shows all recorded outcomes. [Expo AsyncStorage](https://docs.expo.dev/versions/v58.0.0/sdk/async-storage/) · [Expo SVG](https://docs.expo.dev/versions/latest/sdk/svg/)
 
 The initial lockfile uses Expo 58.0.26, Router 58.0.32, and Jest Expo 58.0.15. They match the SDK’s bundled compatibility manifest. The live Expo check recommends versions published November 26, 2026, which are newer than this machine’s three-day minimum npm release age. Recheck the live recommendations on the next dependency update. React DOM is pinned to React’s 19.3.0 patch for Expo Router’s transitive peers. The linter uses ESLint 10 with TypeScript and React Hooks rules.
 

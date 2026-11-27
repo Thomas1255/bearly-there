@@ -78,3 +78,14 @@ The boards were created with the built-in image generation tool. Each prompt com
 > Title “Window Seat”. Soft rain-blue, warm ivory, plum ink and amber. A shaggy slate-blue bear with a pale muzzle and a rust knit scarf sits near a broad window in a quiet room. Handmade cut-paper collage with torn edges, spare geometric shapes, dusk light and a single warm pool of light. Use a humanist sans heading and body, a light ivory phone surface with plum ink and a solid plum primary action. Make the honeycomb a growing irregular mosaic of translucent amber and dusty blue glass hexes with etched symbols, like a few memories gathering light. Keep generous air around the screen and reserve texture for illustrations.
 
 </details>
+
+## Prototype illustration
+
+The [Window Seat illustration](../assets/window-seat.png) is bundled with the welcome and Today screens. It was adapted from the approved Window Seat concept board using the built-in image generation tool.
+
+<details>
+<summary>Prototype illustration prompt</summary>
+
+> Use case: identity-preserve, editorial illustration for the Today screen of Bearly There. Edit the supplied Window Seat concept board into one wide, edge-to-edge cut-paper illustration. Retain the bear identity from the scene and turnarounds at left: a softly shaggy slate-blue bear, dark little round eyes, pale cream oval muzzle, wide round ears and a thick muted rust scarf. Retain the quiet apartment window during a blue-violet rain at dusk, yellow lamp and familiar neighborhood windows. Recompose the vignette as a 16:9 landscape cropped comfortably for a mobile card, with the bear on the left half and the rainy window across the right half. Keep the bear's eyes, muzzle and scarf close to the central horizontal band so they stay readable if the scene is slightly cropped at top or bottom. Use restrained warm reflected light and authentic hand-cut paper layers with subtle fiber and torn edges. The bear looks slightly toward the viewer with a quiet, dry smile. Use original scene only as reference, and remove the board's heading, mock phone, text, studies and honeycomb. Full bleed artwork to all four edges, no layout frames, lettering, logo, borders, or watermark.
+
+</details>

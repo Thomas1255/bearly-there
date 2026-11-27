@@ -15,7 +15,13 @@ npm start
 
 Use Expo Go for SDK 58 on a phone on the same network and scan the terminal QR code. On a machine with a local emulator or simulator set up, use `npm run android` or `npm run ios`. The iOS simulator requires macOS. [Expo Go and development builds](https://docs.expo.dev/develop/development-builds/introduction/)
 
-Open **Today**, choose **Explore the journeys**, visit **Honeycomb**, then return to **Today** and open **Settings**. Back should return to Today. The Phase 2 preview is for checking navigation and the Window Seat foundation. The first playable challenge loop is planned for Phase 3.
+### Try the first challenge
+
+1. On a fresh preview, choose **Connect**, continue with the five-minute default, then select **View challenge** on Today.
+2. Choose **Make it smaller**, then **Use this step**. Close and reopen the app. Choose **Return to your step** and check that the solo practice step is still there.
+3. Practice the question, then choose **I did it**. Add an optional reflection and open **View my honeycomb**. Tap the amber cell to see the practice step and your reflection.
+
+On a separate check-in, **I tried** saves an attempt in the **List** view and earns the same one honey. **Skip today** ends that day's suggestion. Journey and pace changes apply to the next suggestion. The preview stores progress on the current device and offers one Grow and Explore sample alongside Connect.
 
 ```sh
 npm run lint

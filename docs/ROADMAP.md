@@ -28,6 +28,12 @@ The development preview establishes the Expo project, Window Seat tokens, and th
 
 Verification passed for a clean npm install, lint, TypeScript, three navigation tests, and Expo bundle export for both platforms. The local development server also served Expo Go manifests and bundles for Android and iOS. GitHub compiled the Android debug build and the unsigned iOS simulator build. Physical-device launch and accessibility checks remain pending. [Phase 2 verification run](https://github.com/Thomas1255/bearly-there/actions/runs/46066802672)
 
-## Phase 3 pending approval
+## Phase 3 core prototype
 
-Build the first playable Connect challenge with local curated fixtures. Show the welcome and starting preferences, one suggestion with an easier option, the outcome after the user returns, and the first honeycomb memory.
+The Window Seat preview shows the welcome, starting preferences, one curated suggestion, a smaller option, three outcome paths, and the first honeycomb memory. It saves the current step and progress on the device. Connect is the main review path with one starter sample each for Grow and Explore. [Manual walkthrough](../README.md#try-the-first-challenge)
+
+During review, check how quickly you can tell what to do, how easy it is to choose a smaller step, and whether revisiting the memory feels worthwhile.
+
+## Phase 4 pending approval
+
+Expand the reviewed challenge library and learning paths. Refine how suggestions, swaps, and difficulty choices work across days and journeys.

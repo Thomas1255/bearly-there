@@ -24,6 +24,8 @@ npm test -- --runInBand
 npx expo export --platform all
 ```
 
+GitHub Actions runs these checks and compiles an Android debug build and an unsigned iOS simulator build when app files change on `main`. [Mobile verification workflow](https://github.com/Thomas1255/bearly-there/actions/workflows/verify.yml)
+
 The navigator lives in `src/app`. The shared page layout, navigation link, and Window Seat tokens live in `src/components` and `src/theme`. The preview requires zero environment variables. Keep local environment files out of Git and use `EXPO_PUBLIC_` only for values safe to include in the app bundle. [Expo environment variables](https://docs.expo.dev/guides/environment-variables/)
 
 ## Phase 1 design

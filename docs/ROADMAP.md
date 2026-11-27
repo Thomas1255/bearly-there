@@ -26,6 +26,8 @@ The product owner selected [Window Seat](DESIGN_SYSTEM.md#window-seat). The [fir
 
 The development preview establishes the Expo project, Window Seat tokens, and the Today, Journeys, Honeycomb, and Settings routes. The [preview instructions](../README.md#run-the-development-preview) show how to open it and check navigation.
 
+Verification passed for a clean npm install, lint, TypeScript, three navigation tests, and Expo bundle export for both platforms. The local development server also served Expo Go manifests and bundles for Android and iOS. GitHub compiled the Android debug build and the unsigned iOS simulator build. Physical-device launch and accessibility checks remain pending. [Phase 2 verification run](https://github.com/Thomas1255/bearly-there/actions/runs/46066802672)
+
 ## Phase 3 pending approval
 
 Build the first playable Connect challenge with local curated fixtures. Show the welcome and starting preferences, one suggestion with an easier option, the outcome after the user returns, and the first honeycomb memory.

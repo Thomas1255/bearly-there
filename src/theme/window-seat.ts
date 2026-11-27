@@ -1,9 +1,13 @@
 export const colors = {
   canvas: '#F9EFE5',
+  paper: '#FFF9F1',
   ink: '#332333',
   secondaryText: '#5E4B5F',
   action: '#572643',
   divider: '#E5D6C9',
+  plumWash: '#F0E1E8',
+  rain: '#A6BECF',
+  amber: '#DB9D49',
 } as const;
 
 export const spacing = {

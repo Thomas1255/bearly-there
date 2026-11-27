@@ -9,6 +9,7 @@ on:
       - 'package*.json'
       - 'eslint.config.js'
       - 'tsconfig.json'
+      - 'assets/**'
       - 'src/**'
       - 'tests/**'
   workflow_dispatch:

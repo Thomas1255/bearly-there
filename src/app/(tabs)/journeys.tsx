@@ -1,42 +1,34 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
 
-import { Screen } from '../../components/Screen';
-import { colors, spacing, typography } from '../../theme/window-seat';
-
-const journeys = [
-  { name: 'Connect', description: 'Practice talking with people.' },
-  { name: 'Grow', description: 'Try an everyday skill.' },
-  { name: 'Explore', description: 'Try something different.' },
-];
+import { ActionButton } from '../../components/ActionLink';
+import { BodyText, Screen } from '../../components/Screen';
+import { journeys, type Journey } from '../../features/prototype/fixtures';
+import { JourneyChoices, SaveNotice } from '../../features/prototype/PreferenceFields';
+import { usePrototype } from '../../features/prototype/PrototypeProvider';
 
 export default function JourneysScreen() {
+  const { progress, update, saving } = usePrototype();
+  const [selection, setSelection] = useState<Journey | null>(null);
+  const currentJourney = progress?.preferences?.journey;
+  if (!currentJourney) return null;
+  const selected = selection ?? currentJourney;
+
+  async function chooseJourney() {
+    const saved = await update((current) => current.preferences ? {
+      ...current,
+      preferences: { ...current.preferences, journey: selected },
+    } : current);
+    if (saved) setSelection(null);
+  }
+
   return (
-    <Screen title="Three ways to begin">
-      {journeys.map((journey) => (
-        <View key={journey.name} style={styles.journey}>
-          <Text accessibilityRole="header" style={styles.name}>
-            {journey.name}
-          </Text>
-          <Text style={styles.description}>{journey.description}</Text>
-        </View>
-      ))}
+    <Screen title="Three ways to begin" description="Choose a journey for your next suggestion.">
+      <JourneyChoices selected={selected} onSelect={setSelection} disabled={saving} />
+      <BodyText tone="label">Current journey · {journeys[currentJourney].name}</BodyText>
+      <SaveNotice />
+      {selected !== currentJourney ? (
+        <ActionButton label="Choose this journey" onPress={() => void chooseJourney()} disabled={saving} />
+      ) : null}
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  journey: {
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.divider,
-    paddingTop: spacing.medium,
-    gap: spacing.tight,
-  },
-  name: {
-    ...typography.heading,
-    color: colors.ink,
-  },
-  description: {
-    ...typography.body,
-    color: colors.secondaryText,
-  },
-});

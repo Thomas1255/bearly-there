@@ -87,9 +87,10 @@ export function closeStep(progress: Progress, day: string, status: Outcome | 'sk
   return step?.status === 'opened' ? setCheckIn(progress, { ...step, status }) : progress;
 }
 
-export function reflectOnStep(progress: Progress, day: string, reflection: Reflection): Progress {
+export function reflectOnStep(progress: Progress, day: string, reflection?: Reflection): Progress {
   const step = checkInOn(progress, day);
-  return isExperience(step) ? setCheckIn(progress, { ...step, reflection }) : progress;
+  if (!isExperience(step) || step.reflection === reflection) return progress;
+  return setCheckIn(progress, { ...step, reflection });
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

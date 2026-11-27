@@ -3,30 +3,41 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { colors, controls, spacing, typography } from '../theme/window-seat';
 
-type ActionLinkProps = {
-  href: Href;
+type ActionAppearance = {
   label: string;
-  variant?: 'primary' | 'quiet';
+  variant?: 'primary' | 'outline' | 'quiet';
 };
 
-export function ActionLink({ href, label, variant = 'primary' }: ActionLinkProps) {
-  const primary = variant === 'primary';
+type ActionProps = ActionAppearance & {
+  disabled?: boolean;
+} & ({ href: Href; onPress?: never } | { href?: never; onPress: () => void });
 
-  return (
-    <Link href={href} asChild>
-      <Pressable
-        accessibilityRole="link"
-        style={({ pressed }) => [
-          styles.link,
-          primary ? styles.primary : styles.quiet,
-          pressed ? styles.pressed : null,
-        ]}>
-        <Text style={[styles.label, primary ? styles.primaryLabel : styles.quietLabel]}>
-          {label}
-        </Text>
-      </Pressable>
-    </Link>
+function Action({ href, label, variant = 'primary', disabled, onPress }: ActionProps) {
+  const control = (
+    <Pressable
+      accessibilityRole={href ? 'link' : 'button'}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.link,
+        styles[variant],
+        pressed || disabled ? styles.muted : null,
+      ]}>
+      <Text style={[styles.label, variant === 'primary' ? styles.primaryLabel : styles.quietLabel]}>
+        {label}
+      </Text>
+    </Pressable>
   );
+  return href ? <Link href={href} asChild>{control}</Link> : control;
+}
+
+export function ActionLink(props: ActionAppearance & { href: Href }) {
+  return <Action {...props} />;
+}
+
+export function ActionButton(props: ActionAppearance & { onPress: () => void; disabled?: boolean }) {
+  return <Action {...props} />;
 }
 
 const styles = StyleSheet.create({
@@ -36,15 +47,21 @@ const styles = StyleSheet.create({
     minHeight: controls.minTarget,
     minWidth: controls.minTarget,
     borderRadius: controls.radius,
+    paddingHorizontal: spacing.medium,
+    paddingVertical: spacing.small,
   },
   primary: {
     backgroundColor: colors.action,
-    paddingHorizontal: spacing.medium,
+  },
+  outline: {
+    backgroundColor: colors.paper,
+    borderColor: colors.action,
+    borderWidth: 1,
   },
   quiet: {
     paddingHorizontal: spacing.control,
   },
-  pressed: {
+  muted: {
     opacity: 0.8,
   },
   label: {

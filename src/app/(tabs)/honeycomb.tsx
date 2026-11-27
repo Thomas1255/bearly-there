@@ -2,11 +2,17 @@ import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BodyText, Screen } from '../../components/Screen';
+import { SegmentedControl } from '../../components/reacticx/SegmentedControl';
 import { challengeById, journeys } from '../../features/prototype/fixtures';
 import { MemoryTile } from '../../features/prototype/MemoryTile';
 import { formattedDay, isExperience, type Experience } from '../../features/prototype/progress';
 import { usePrototype } from '../../features/prototype/PrototypeProvider';
 import { colors, controls, spacing, typography } from '../../theme/window-seat';
+
+const viewOptions = [
+  { value: 'comb', label: 'Comb' },
+  { value: 'list', label: 'List' },
+] as const;
 
 export default function HoneycombScreen() {
   const { progress } = usePrototype();
@@ -20,10 +26,12 @@ export default function HoneycombScreen() {
   return (
     <Screen title="Your honeycomb">
       {history.length ? <BodyText tone="label">{history.length} honey</BodyText> : null}
-      <View style={styles.views} accessibilityRole="tablist">
-        <ViewTab label="Comb" selected={!showList} onPress={() => router.setParams({ view: 'comb' })} />
-        <ViewTab label="List" selected={showList} onPress={() => router.setParams({ view: 'list' })} />
-      </View>
+      <SegmentedControl
+        options={viewOptions}
+        value={showList ? 'list' : 'comb'}
+        onChange={(next) => router.setParams({ view: next })}
+        accessibilityLabel="Honeycomb view"
+      />
       {showList ? (
         history.length ? (
           <View style={styles.history}>
@@ -34,15 +42,6 @@ export default function HoneycombScreen() {
         <MemoryLink experience={selected} showTile />
       ) : <BodyText tone="muted">Your first memory will appear here when you complete a step.</BodyText>}
     </Screen>
-  );
-}
-
-function ViewTab({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
-  return (
-    <Pressable accessibilityRole="tab" accessibilityState={{ selected }} onPress={onPress}
-      style={[styles.tab, selected ? styles.selectedTab : null]}>
-      <Text style={[styles.tabLabel, selected ? styles.selectedLabel : null]}>{label}</Text>
-    </Pressable>
   );
 }
 
@@ -66,25 +65,6 @@ function MemoryLink({ experience, showTile }: { experience: Experience; showTile
 }
 
 const styles = StyleSheet.create({
-  views: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.small,
-  },
-  tab: {
-    minHeight: controls.minTarget,
-    minWidth: 70,
-    paddingHorizontal: spacing.medium,
-    justifyContent: 'center',
-    borderBottomWidth: 2,
-    borderBottomColor: colors.divider,
-  },
-  selectedTab: {
-    borderBottomColor: colors.action,
-    backgroundColor: colors.plumWash,
-  },
-  tabLabel: { ...typography.label, color: colors.ink, textAlign: 'center' },
-  selectedLabel: { fontWeight: '700' },
   history: { gap: spacing.small },
   memory: {
     minHeight: controls.minTarget,

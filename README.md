@@ -23,7 +23,7 @@ Use Expo Go for SDK 58 on a phone on the same network and scan the terminal QR c
 
 On a separate check-in, **I tried** saves an attempt in the **List** view and earns the same one honey. **Skip today** ends that day's suggestion. Journey and pace changes apply to the next suggestion. The preview stores progress on the current device and offers one Grow and Explore sample alongside Connect.
 
-On Today, check that the whole bear scene is visible in a landscape frame. After completing a step, Today shows the challenge title with **View memory**. **Settings** is below the Today content.
+On Today, check that the whole bear scene is visible in a landscape frame. After completing a step, Today shows the challenge title with **View memory**. **Settings** is below the Today content. In **Honeycomb**, tap **Comb** and **List** to try the Reacticx view switcher.
 
 ```sh
 npm run lint

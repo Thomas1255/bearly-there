@@ -134,8 +134,12 @@ describe('the local challenge loop', () => {
     expect(await screen.findByText('1 honey earned')).toBeVisible();
     await fireEvent.press(screen.getByRole('link', { name: 'View activity' }));
     expect(await screen.findByText(/Attempted/)).toBeVisible();
+    expect(screen.getByRole('tab', { name: 'List', selected: true })).toBeVisible();
     await fireEvent.press(screen.getByRole('tab', { name: 'Comb' }));
     expect(await screen.findByText('Your first memory will appear here when you complete a step.')).toBeVisible();
+    expect(screen.getByRole('tab', { name: 'Comb', selected: true })).toBeVisible();
+    await fireEvent.press(screen.getByRole('tab', { name: 'List' }));
+    expect(await screen.findByText(/Attempted/)).toBeVisible();
   });
 
   it('can cancel or confirm a swap and skip the day', async () => {

@@ -1,7 +1,8 @@
 import { Link, type Href } from 'expo-router';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import { colors, controls, spacing, typography } from '../theme/window-seat';
+import { Button } from './reacticx/Button';
 
 type ActionAppearance = {
   label: string;
@@ -15,21 +16,21 @@ type ActionProps = ActionAppearance & {
 
 function Action({ href, label, variant = 'primary', fullWidth, disabled, onPress }: ActionProps) {
   const control = (
-    <Pressable
+    <Button
       accessibilityRole={href ? 'link' : 'button'}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={StyleSheet.flatten([
         styles.link,
         styles[variant],
         fullWidth ? styles.fullWidth : null,
-        pressed || disabled ? styles.muted : null,
-      ]}>
+        disabled ? styles.muted : null,
+      ])}>
       <Text style={[styles.label, variant === 'primary' ? styles.primaryLabel : styles.quietLabel]}>
         {label}
       </Text>
-    </Pressable>
+    </Button>
   );
   return href ? <Link href={href} asChild>{control}</Link> : control;
 }

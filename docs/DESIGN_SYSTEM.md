@@ -58,6 +58,13 @@ Use the canvas color for text on the solid primary action. Calculated flat-color
 - **Interaction.** Show a readable neighborhood around the selected cell on small screens. Offer labeled **Older** and **Newer** controls when there are more experiences than fit, with the chronological **List** available without a gesture. Center on the latest completed experience by default and keep selection when opening and returning from a detail.
 - **Prototype plan.** Use SVG for stable cell geometry and style. Test native touch and accessibility targets over the shapes on both platforms. Label targets with the challenge, journey, and date, and keep the selected state available to VoiceOver and TalkBack. Verify empty, single-cell, and large collections, plus narrow screens, large text, and reduced motion.
 
+## Reacticx controls
+
+- **Button.** The shared action controls use Reacticx’s press-scale motion with Window Seat typography and surfaces. The interactive control keeps its link or button role, supports wrapped labels, and skips scaling when Reduce Motion is on. [Reacticx Button source](https://github.com/rit3zh/reacticx/blob/ca19ee82ee4ae29da5892f97452ec0b60549d65a/src/components/base/button/index.tsx)
+- **Segmented Control.** Honeycomb uses Reacticx’s moving selection indicator for Comb and List. The control measures its available width, uses labeled tabs, and follows the system Reduce Motion preference. [Reacticx Segmented Control source](https://github.com/rit3zh/reacticx/blob/ca19ee82ee4ae29da5892f97452ec0b60549d65a/src/components/organisms/segmented-control/index.tsx)
+
+The adapted source and [MIT license](../src/components/reacticx/LICENSE) are checked in together.
+
 ## Prototype review
 
 Read the first-run wireframes as a new user taking the smaller step. Follow that step through **I tried**, **Later**, and **Finish saving**. For a completed challenge, check that the comb and List lead to the same memory.

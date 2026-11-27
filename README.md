@@ -2,7 +2,29 @@
 
 A little braver. A little better. One day at a time.
 
-Bearly There is a mobile app in planning. A bear companion suggests small real-world challenges, and a growing honeycomb records the experiences you choose to complete.
+Bearly There is a mobile app about taking small real-world steps with a bear companion and collecting those experiences in a honeycomb.
+
+## Run the development preview
+
+Use Node.js 24 LTS and npm from the repository root.
+
+```sh
+npm ci
+npm start
+```
+
+Use Expo Go for SDK 58 on a phone on the same network and scan the terminal QR code. On a machine with a local emulator or simulator set up, use `npm run android` or `npm run ios`. The iOS simulator requires macOS. [Expo Go and development builds](https://docs.expo.dev/develop/development-builds/introduction/)
+
+Open **Today**, choose **Explore the journeys**, visit **Honeycomb**, then return to **Today** and open **Settings**. Back should return to Today. The Phase 2 preview is for checking navigation and the Window Seat foundation. The first playable challenge loop is planned for Phase 3.
+
+```sh
+npm run lint
+npm run typecheck
+npm test -- --runInBand
+npx expo export --platform all
+```
+
+The navigator lives in `src/app`. The shared page layout, navigation link, and Window Seat tokens live in `src/components` and `src/theme`. The preview requires zero environment variables. Keep local environment files out of Git and use `EXPO_PUBLIC_` only for values safe to include in the app bundle. [Expo environment variables](https://docs.expo.dev/guides/environment-variables/)
 
 ## Phase 1 design
 

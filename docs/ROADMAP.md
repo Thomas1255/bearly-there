@@ -22,6 +22,10 @@ The proposed change to the original sequence is to put the smallest useful honey
 
 The product owner selected [Window Seat](DESIGN_SYSTEM.md#window-seat). The [first-run wireframes](design/FIRST_RUN.md) use that direction for the companion, challenge surfaces, and honeycomb.
 
-## Phase 2 pending approval
+## Phase 2 technical foundation
 
-Once Phase 2 is approved, verify the recommended Expo dependency set on both platforms, establish the project structure and Window Seat design tokens, and verify navigation and testing with a small native build.
+The development preview establishes the Expo project, Window Seat tokens, and the Today, Journeys, Honeycomb, and Settings routes. The [preview instructions](../README.md#run-the-development-preview) show how to open it and check navigation.
+
+## Phase 3 pending approval
+
+Build the first playable Connect challenge with local curated fixtures. Show the welcome and starting preferences, one suggestion with an easier option, the outcome after the user returns, and the first honeycomb memory.

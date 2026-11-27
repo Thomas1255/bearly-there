@@ -1,10 +1,18 @@
 # Bearly There stack evaluation
 
-Phase 0 recommendation based on upstream documentation reviewed on November 27, 2026. Package combinations and native builds are pending device verification in Phase 2.
+The Phase 2 foundation uses Expo SDK 58, Expo Router, React Native 0.88, and strict TypeScript. The npm lockfile pins the tested package versions. Routes live under `src/app` with shared components and Window Seat tokens outside the route tree.
+
+Use Expo’s generated native projects from `app.json`. The first preview runs without accounts, backend services, or environment variables. It uses the system typeface. Instrument Sans and illustrated Window Seat scenes are planned for the visual prototype.
+
+The initial lockfile uses Expo 58.0.26, Router 58.0.32, and Jest Expo 58.0.15. They match the SDK’s bundled compatibility manifest. The live Expo check recommends versions published November 26, 2026, which are newer than this machine’s three-day minimum npm release age. Recheck the live recommendations on the next dependency update. React DOM is pinned to React’s 19.3.0 patch for Expo Router’s transitive peers. The linter uses ESLint 10 with TypeScript and React Hooks rules.
+
+The initial npm audit found two moderate advisories in the Expo and Jest tooling dependency trees and zero high or critical findings. The suggested fixes include downgrades outside the tested Expo and Jest configuration. Recheck when the upstream packages update their dependencies. [Glob advisory](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) · [Minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+
+## Stack decisions
 
 | Technology | Recommendation |
 | --- | --- |
-| React Native, Expo, TypeScript, Expo Router | Keep for a shared iOS and Android app. Expo SDK 58 is the current stable baseline and targets React Native 0.88 and React 19.3 with Node 22.13.x minimum. Recheck at setup. Use the router for navigation and keep challenge rules independent of routes. [Expo SDK compatibility](https://docs.expo.dev/versions/latest/) · [Expo Router](https://docs.expo.dev/router/introduction/) |
+| React Native, Expo, TypeScript, Expo Router | Use Expo SDK 58 with React Native 0.88 and React 19.3 for a shared iOS and Android app. The local foundation was checked with Node 24 LTS. Use the router for navigation and keep challenge rules independent of routes. [Expo SDK compatibility](https://docs.expo.dev/versions/latest/) · [Expo Router](https://docs.expo.dev/router/introduction/) |
 | NativeWind | Start with React Native StyleSheet and shared TypeScript tokens for the small initial design system. NativeWind v4 is stable and its recent install guide highlights Expo 57 support. The v5 release candidate documents an Expo 57 test target and has a separate styling setup. SDK 58 compatibility is unverified for this project. If the team prefers Tailwind-style utilities, verify the stable version in a small two-platform build before adopting it. [StyleSheet](https://reactnative.dev/docs/stylesheet) · [NativeWind v4](https://www.nativewind.dev/docs/getting-started/installation) · [NativeWind v5](https://www.nativewind.dev/v5/getting-started/installation) |
 | Supabase and PostgreSQL | Keep for user accounts, versioned challenge content, and synced progress. Prototype with local curated data first. Use migrations and per-user Row Level Security for the backend phase. [Supabase Expo integration](https://supabase.com/docs/guides/getting-started/quickstarts/expo-react-native) · [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) |
 | Zustand | Defer until a concrete need for shared client state emerges, such as an onboarding draft that spans several routes. Use component state or context for the initial prototype, and read persistent progress from the data layer. [Zustand documentation](https://github.com/pmndrs/zustand) |

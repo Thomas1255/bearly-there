@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Bearly There",
+    "slug": "bearly-there",
+    "version": "0.1.0",
+    "scheme": "bearly-there",
+    "platforms": ["ios", "android"],
+    "plugins": ["expo-router"],
+    "ios": {
+      "bundleIdentifier": "com.bearlythere.app"
+    },
+    "android": {
+      "package": "com.bearlythere.app"
+    }
+  }
+}

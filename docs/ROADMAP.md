@@ -18,6 +18,10 @@ Each phase ends with a review and a Git checkpoint. The product owner approves t
 
 The proposed change to the original sequence is to put the smallest useful honeycomb reveal into Phase 3. A local prototype can demonstrate whether the full loop feels worth returning to before we build reward infrastructure. Durable reward state still belongs in the rewards and backend phases.
 
-## Next phase pending approval
+## Phase 1 review
 
-For Phase 1, bring three visual directions to review, each with a bear concept, sample challenge screen, and early honeycomb treatment. Compare how well each handles readability, calm pacing, and the transition from a suggestion to a real-world step. Then draft a low-fidelity onboarding and first-challenge flow for the chosen direction.
+Choose a direction from the [three Phase 1 concepts](DESIGN_SYSTEM.md) and review the [first-run wireframes](design/FIRST_RUN.md). The selected art direction and feedback on the flow will inform the final Phase 1 design decisions.
+
+## Phase 2 pending approval
+
+Once the design direction is confirmed and Phase 2 is approved, verify the recommended Expo dependency set on both platforms, establish the project structure and design token foundation, and verify navigation and testing with a small native build.

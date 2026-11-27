@@ -4,9 +4,13 @@ A little braver. A little better. One day at a time.
 
 Bearly There is a mobile app in planning. A bear companion suggests small real-world challenges, and a growing honeycomb records the experiences you choose to complete.
 
+## Phase 1 design review
+
+Compare the three [art directions and draft design tokens](docs/DESIGN_SYSTEM.md). Walk through the example challenge in the [first-run wireframes](docs/design/FIRST_RUN.md).
+
 ## Phase 0 review
 
-Start with the [product vision and open decisions](docs/PRODUCT_VISION.md). Then walk through an example challenge in the [game design](docs/GAME_DESIGN.md) and review the [stack evaluation](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md). Phase 1 begins after the product owner approves the direction.
+The [product vision](docs/PRODUCT_VISION.md), [game design](docs/GAME_DESIGN.md), [stack evaluation](docs/ARCHITECTURE.md), and [roadmap](docs/ROADMAP.md) record the discovery work.
 
 ## Git checkpoints
 

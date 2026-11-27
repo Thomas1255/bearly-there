@@ -1,0 +1,92 @@
+name: Verify mobile foundation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify.yml'
+      - 'app.json'
+      - 'package*.json'
+      - 'eslint.config.js'
+      - 'tsconfig.json'
+      - 'src/**'
+      - 'tests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CI: 'true'
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  checks:
+    name: Lint, types, tests, and bundles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint -- --max-warnings=0
+      - run: npm run typecheck
+      - run: npm test -- --runInBand
+      - name: Check the locked Expo SDK compatibility
+        run: npx expo install --check
+        env:
+          EXPO_OFFLINE: '1'
+      - run: npx expo export --platform all
+
+  android:
+    name: Android debug build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: npx expo prebuild --no-install --platform android
+      - run: ./gradlew --no-daemon :app:assembleDebug -PreactNativeArchitectures=arm64-v8a,x86_64
+        working-directory: android
+
+  ios:
+    name: iOS simulator build
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx expo prebuild --no-install --platform ios
+      - run: pod install
+        working-directory: ios
+      - run: >-
+          xcodebuild -quiet
+          -workspace BearlyThere.xcworkspace
+          -scheme BearlyThere
+          -configuration Debug
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
+          ARCHS=arm64
+          build
+        working-directory: ios

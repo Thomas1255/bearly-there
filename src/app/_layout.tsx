@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ActionButton } from '../components/ActionLink';
 import { HoneyTypeface, Screen } from '../components/Screen';
 import { PrototypeProvider, usePrototype } from '../features/prototype/PrototypeProvider';
+import { ResetProgress } from '../features/prototype/ResetProgress';
 import { colors } from '../theme/honey';
 
 export const unstable_settings = {
@@ -22,11 +23,15 @@ export default function RootLayout() {
 }
 
 function RootNavigator() {
-  const { progress, loadFailed, retryLoad } = usePrototype();
+  const { progress, loadError, retryLoad, saving } = usePrototype();
   if (!progress) {
-    return loadFailed ? (
-      <Screen standalone title="We couldn’t open your saved progress">
-        <ActionButton label="Try again" onPress={retryLoad} />
+    return loadError ? (
+      <Screen standalone title="We couldn’t open your saved progress"
+        description={loadError === 'invalid'
+          ? 'Your save is still on this device, but this version couldn’t read it. You can retry or choose to start over.'
+          : 'Device storage is unavailable right now. Try opening your save again.'}>
+        <ActionButton label="Try again" disabled={saving} onPress={retryLoad} />
+        {loadError === 'invalid' ? <ResetProgress /> : null}
       </Screen>
     ) : <Screen standalone title="Opening Bearly There" />;
   }

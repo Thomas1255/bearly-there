@@ -2,44 +2,54 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useRef, useState, type PropsWithChildren } from 'react';
 import { AppState } from 'react-native';
 
-import { decodeProgress, localDay, type Progress } from './progress';
+import { decodeProgress, emptyProgress, localDay, type Progress } from './progress';
 
 export const progressStorageKey = 'bearly-there/prototype/v1';
 
 type PrototypeStore = {
   progress: Progress | null;
-  loadFailed: boolean;
+  loadError: 'unavailable' | 'invalid' | null;
   retryLoad: () => void;
   today: string;
   saving: boolean;
   saveFailed: boolean;
   update: (edit: (progress: Progress) => Progress) => Promise<boolean>;
+  resetProgress: () => Promise<boolean>;
 };
 
 const PrototypeContext = createContext<PrototypeStore | null>(null);
 
 export function PrototypeProvider({ children }: PropsWithChildren) {
   const [progress, setProgress] = useState<Progress | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadError, setLoadError] = useState<PrototypeStore['loadError']>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [today, setToday] = useState(() => localDay(new Date()));
   const [saving, setSaving] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   const savedProgress = useRef<Progress | null>(null);
+  const loadInFlight = useRef(true);
   const writeInFlight = useRef(false);
 
   useEffect(() => {
     let active = true;
-    void AsyncStorage.getItem(progressStorageKey)
-      .then(decodeProgress)
-      .then((loaded) => {
+    void AsyncStorage.getItem(progressStorageKey).then(
+      (raw) => {
         if (!active) return;
-        savedProgress.current = loaded;
-        setProgress(loaded);
-      })
-      .catch(() => {
-        if (active) setLoadFailed(true);
-      });
+        loadInFlight.current = false;
+        try {
+          const loaded = decodeProgress(raw);
+          savedProgress.current = loaded;
+          setProgress(loaded);
+        } catch {
+          setLoadError('invalid');
+        }
+      },
+      () => {
+        if (!active) return;
+        loadInFlight.current = false;
+        setLoadError('unavailable');
+      },
+    );
 
     return () => {
       active = false;
@@ -59,8 +69,27 @@ export function PrototypeProvider({ children }: PropsWithChildren) {
   }, []);
 
   function retryLoad() {
-    setLoadFailed(false);
+    if (loadInFlight.current || writeInFlight.current) return;
+    loadInFlight.current = true;
+    setLoadError(null);
     setLoadAttempt((last) => last + 1);
+  }
+
+  async function commit(next: Progress, persist: () => Promise<void>) {
+    if (writeInFlight.current) return false;
+    writeInFlight.current = true;
+    setSaving(true);
+    try {
+      await persist();
+      savedProgress.current = next;
+      setProgress(next);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      writeInFlight.current = false;
+      setSaving(false);
+    }
   }
 
   async function update(edit: (progress: Progress) => Progress) {
@@ -70,24 +99,23 @@ export function PrototypeProvider({ children }: PropsWithChildren) {
     setSaveFailed(false);
     if (next === previous) return true;
 
-    writeInFlight.current = true;
-    setSaving(true);
-    try {
-      await AsyncStorage.setItem(progressStorageKey, JSON.stringify(next));
-      savedProgress.current = next;
-      setProgress(next);
-      return true;
-    } catch {
-      setSaveFailed(true);
-      return false;
-    } finally {
-      writeInFlight.current = false;
-      setSaving(false);
+    const saved = await commit(next, () => AsyncStorage.setItem(progressStorageKey, JSON.stringify(next)));
+    if (!saved) setSaveFailed(true);
+    return saved;
+  }
+
+  async function resetProgress() {
+    if (loadInFlight.current || (!savedProgress.current && loadError !== 'invalid')) return false;
+    const reset = await commit(emptyProgress, () => AsyncStorage.removeItem(progressStorageKey));
+    if (reset) {
+      setLoadError(null);
+      setSaveFailed(false);
     }
+    return reset;
   }
 
   return (
-    <PrototypeContext.Provider value={{ progress, loadFailed, retryLoad, today, saving, saveFailed, update }}>
+    <PrototypeContext.Provider value={{ progress, loadError, retryLoad, today, saving, saveFailed, update, resetProgress }}>
       {children}
     </PrototypeContext.Provider>
   );

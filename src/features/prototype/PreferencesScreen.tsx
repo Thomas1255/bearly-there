@@ -8,6 +8,7 @@ import { card, spacing } from '../../theme/honey';
 import { journeys, type Preferences } from './fixtures';
 import { PaceFields, SaveNotice } from './PreferenceFields';
 import { usePrototype } from './PrototypeProvider';
+import { ResetProgress } from './ResetProgress';
 
 export function PreferencesScreen({ topInset }: { topInset?: boolean }) {
   const { progress, update, saving } = usePrototype();
@@ -39,7 +40,13 @@ export function PreferencesScreen({ topInset }: { topInset?: boolean }) {
       <PaceFields pace={draft ?? preferences} onChange={setDraft} disabled={saving} />
       <SaveNotice />
       {draft ? <ActionButton label="Save preferences" disabled={saving} fullWidth onPress={() => void savePace()} /> : null}
-      <BodyText tone="label">Progress is saved on this device.</BodyText>
+      <View style={styles.panel}>
+        <Heading section>On this device</Heading>
+        <BodyText tone="muted">
+          Your preferences, steps, honey, and reflections are stored on this device. Resetting progress takes you back to the welcome screen.
+        </BodyText>
+        <ResetProgress />
+      </View>
       <BodyText tone="label">{version ? 'Bearly There ' + version + ' · Local preview' : 'Local preview'}</BodyText>
     </Screen>
   );

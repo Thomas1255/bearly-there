@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { fireEvent } from '@testing-library/react-native';
+import { act, fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
+import { Alert } from 'react-native';
 
 import { initialPace } from '../src/features/prototype/fixtures';
 import { checkInOn, decodeProgress, formattedDay, localDay, type CheckIn } from '../src/features/prototype/progress';
@@ -235,4 +236,78 @@ it('browses older Hive cells and filters saved attempts without changing the hon
   await fireEvent.press(screen.getByRole('link', { name: /^Open attempt for Notice one small detail,/ }));
   expect(screen).toHavePathname('/memory/2026-11-10');
   expect(screen.getByText('Attempted')).toBeVisible();
+});
+
+describe('local save recovery', () => {
+  const savedProgress = JSON.stringify({
+    preferences: { journey: 'connect', comfort: 'gentle', minutes: 15 },
+    checkIns: [{
+      day: '2026-11-01', challengeId: 'practice-the-question', status: 'completed', reflection: 'A little harder',
+    }],
+  });
+  let confirmAlert: jest.SpiedFunction<typeof Alert.alert>;
+
+  beforeEach(() => {
+    confirmAlert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => confirmAlert.mockRestore());
+
+  async function chooseResetOption(label: 'Keep progress' | 'Erase progress') {
+    await fireEvent.press(screen.getByRole('button', { name: 'Reset progress' }));
+    const [title, message, buttons] = confirmAlert.mock.lastCall ?? [];
+    expect(title).toBe('Erase your saved progress?');
+    expect(message).toMatch(/permanently deletes/);
+    const option = buttons?.find(({ text }) => text === label);
+    expect(option).toBeDefined();
+    await act(async () => { option?.onPress?.(); });
+  }
+
+  it('retries an unavailable save and opens a legacy memory without rewriting it', async () => {
+    await AsyncStorage.setItem(progressStorageKey, savedProgress);
+    jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('Storage temporarily unavailable'));
+    await renderRouter('./src/app', { initialUrl: '/memory/2026-11-01' });
+    expect(await screen.findByRole('header', { name: 'We couldn’t open your saved progress' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Reset progress' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('header', { name: 'Practice the question on your own' })).toBeVisible();
+    expect(screen.getByText('A little harder')).toBeVisible();
+    expect(await AsyncStorage.getItem(progressStorageKey)).toBe(savedProgress);
+  });
+
+  it('keeps unreadable data through retry and cancel until reset is confirmed', async () => {
+    const unreadable = '{ "checkIns":';
+    await AsyncStorage.setItem(progressStorageKey, unreadable);
+    await renderRouter('./src/app');
+    await screen.findByRole('button', { name: 'Reset progress' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    await screen.findByRole('button', { name: 'Reset progress' });
+    await chooseResetOption('Keep progress');
+    expect(await AsyncStorage.getItem(progressStorageKey)).toBe(unreadable);
+    await chooseResetOption('Erase progress');
+    expect(await screen.findByRole('button', { name: 'Get Started' })).toBeVisible();
+    expect(await AsyncStorage.getItem(progressStorageKey)).toBeNull();
+  });
+
+  it('keeps valid progress after a failed reset and clears only Bearly There’s save on retry', async () => {
+    await AsyncStorage.setItem(progressStorageKey, savedProgress);
+    await AsyncStorage.setItem('unrelated-key', 'keep');
+    const session = await renderRouter('./src/app', { initialUrl: '/you' });
+    await screen.findByRole('header', { name: 'On this device' });
+
+    jest.mocked(AsyncStorage.removeItem).mockRejectedValueOnce(new Error('Storage temporarily unavailable'));
+    await chooseResetOption('Erase progress');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Progress couldn’t be erased. Try again.');
+    expect(await AsyncStorage.getItem(progressStorageKey)).toBe(savedProgress);
+    expect(screen).toHavePathname('/you');
+
+    await chooseResetOption('Erase progress');
+    expect(await screen.findByRole('button', { name: 'Get Started' })).toBeVisible();
+    expect(await AsyncStorage.getItem(progressStorageKey)).toBeNull();
+    expect(await AsyncStorage.getItem('unrelated-key')).toBe('keep');
+    await session.unmount();
+
+    await renderRouter('./src/app');
+    expect(await screen.findByRole('button', { name: 'Get Started' })).toBeVisible();
+  });
 });

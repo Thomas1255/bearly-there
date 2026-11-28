@@ -3,7 +3,7 @@ import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 
 import { initialPace } from '../src/features/prototype/fixtures';
-import { checkInOn, decodeProgress, localDay } from '../src/features/prototype/progress';
+import { checkInOn, decodeProgress, formattedDay, localDay, type CheckIn } from '../src/features/prototype/progress';
 import { progressStorageKey } from '../src/features/prototype/PrototypeProvider';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -121,7 +121,7 @@ describe('the local challenge loop', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Add a reflection' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Easier than expected' }));
     await fireEvent.press(screen.getByRole('link', { name: 'View my honeycomb' }));
-    await fireEvent.press(await screen.findByRole('link', { name: 'Open memory for Practice the question on your own' }));
+    await fireEvent.press(await screen.findByRole('link', { name: /^Open memory for Practice the question on your own,/ }));
 
     expect(screen.getByText('Completed')).toBeVisible();
     expect(screen.getByText('Easier than expected')).toBeVisible();
@@ -190,7 +190,49 @@ describe('the local challenge loop', () => {
     expect(screen.queryByRole('button', { name: 'I Did It!' })).toBeNull();
     await fireEvent.press(screen.getByLabelText('Hive'));
     expect(screen.getByText('1 of 7 steps in Connect completed')).toBeVisible();
-    await fireEvent.press(screen.getByRole('link', { name: 'Open honeycomb for Ask one small question' }));
+    await fireEvent.press(screen.getByRole('link', { name: /^Open honeycomb for Ask one small question,/ }));
     expect(screen.getByText('Completed')).toBeVisible();
   });
+});
+
+it('browses older Hive cells and filters saved attempts without changing the honey balance', async () => {
+  const checkIns: CheckIn[] = Array.from({ length: 8 }, (_, index) => ({
+    day: '2026-11-0' + (index + 1),
+    challengeId: 'ask-a-question',
+    status: 'completed',
+    reflection: index === 0 ? 'A little harder' : undefined,
+  }));
+  checkIns.push(
+    { day: '2026-11-09', challengeId: 'find-a-home', status: 'completed' },
+    { day: '2026-11-10', challengeId: 'one-detail', status: 'attempted' },
+    { day: '2026-11-11', challengeId: 'look-closely', status: 'skipped' },
+  );
+  await AsyncStorage.setItem(progressStorageKey, JSON.stringify({
+    preferences: { journey: 'connect', ...initialPace }, checkIns,
+  }));
+  await renderRouter('./src/app', { initialUrl: '/challenge/2026-11-01' });
+  await fireEvent.press(await screen.findByRole('link', { name: 'View my honeycomb' }));
+  expect(await screen.findByText('10 honey')).toBeVisible();
+  expect(screen.getByText('Showing 8–9 of 9 memories')).toBeVisible();
+  await fireEvent.press(screen.getByRole('button', { name: 'Newer' }));
+  expect(screen.getByText('Showing 1–7 of 9 memories')).toBeVisible();
+  await fireEvent.press(screen.getByRole('button', { name: 'Older' }));
+  expect(screen.getByText('Showing 8–9 of 9 memories')).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Older' })).toBeDisabled();
+  await fireEvent.press(screen.getByRole('link', {
+    name: 'Open honeycomb for Ask one small question, ' + formattedDay('2026-11-01'),
+  }));
+  expect(screen).toHavePathname('/memory/2026-11-01');
+  expect(screen.getByText('A little harder')).toBeVisible();
+  await testRouter.back();
+  expect(screen.getByText('Showing 8–9 of 9 memories')).toBeVisible();
+
+  await fireEvent.press(screen.getByRole('radio', { name: 'Explore' }));
+  expect(screen.getByText('Your Explore memories will appear here.')).toBeVisible();
+  await fireEvent.press(screen.getByRole('tab', { name: 'List' }));
+  expect(screen.getByRole('radio', { name: 'Explore', checked: true })).toBeVisible();
+  expect(screen.getByText('10 honey')).toBeVisible();
+  await fireEvent.press(screen.getByRole('link', { name: /^Open attempt for Notice one small detail,/ }));
+  expect(screen).toHavePathname('/memory/2026-11-10');
+  expect(screen.getByText('Attempted')).toBeVisible();
 });

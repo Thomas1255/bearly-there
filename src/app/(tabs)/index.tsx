@@ -9,7 +9,7 @@ import { HiveClearing } from '../../features/prototype/BearArt';
 import { challengeById, challengeDuration, journeys } from '../../features/prototype/fixtures';
 import { MemoryTile } from '../../features/prototype/MemoryTile';
 import { SaveNotice } from '../../features/prototype/PreferenceFields';
-import { challengeForDay, checkInOn, closeStep, isExperience, openStep, previousOpenStep } from '../../features/prototype/progress';
+import { challengeForDay, checkInOn, closeStep, honeyBalance, isExperience, openStep, previousOpenStep } from '../../features/prototype/progress';
 import { usePrototype } from '../../features/prototype/PrototypeProvider';
 import { card, colors, spacing } from '../../theme/honey';
 
@@ -25,7 +25,7 @@ export default function TodayScreen() {
   const challenge = challengeId ? challengeById(challengeId) : undefined;
   const journey = challenge?.journey ?? progress.preferences.journey;
   const previous = previousOpenStep(progress, today);
-  const honey = progress.checkIns.filter(isExperience).length;
+  const honey = honeyBalance(progress.checkIns);
 
   async function goToStep(action: 'view' | 'easier' | 'complete') {
     const saved = await update((current) => {

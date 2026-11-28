@@ -8,6 +8,7 @@ import {
   completedJourneySteps,
   decodeProgress,
   emptyProgress,
+  honeyBalance,
   localDay,
   openStep,
   previousOpenStep,
@@ -117,4 +118,27 @@ it('leaves a skipped day closed and round-trips an optional reflection', () => {
 it('uses the local calendar date for daily check-ins', () => {
   expect(localDay(new Date(2026, 10, 27, 23, 59))).toBe(firstDay);
   expect(localDay(new Date(2026, 10, 28, 0, 0))).toBe(nextDay);
+});
+
+it('awards one honey per saved outcome across journeys, including repeat practice', () => {
+  let progress = closeStep(openStep(profile, firstDay), firstDay, 'completed');
+  progress = closeStep(progress, firstDay, 'attempted');
+  expect(honeyBalance(progress.checkIns)).toBe(1);
+
+  const grow = { ...progress, preferences: { journey: 'grow', ...initialPace } } as const;
+  progress = closeStep(openStep(grow, nextDay), nextDay, 'attempted');
+  const explore = { ...progress, preferences: { journey: 'explore', ...initialPace } } as const;
+  const thirdDay = '2026-11-29';
+  progress = closeStep(openStep(explore, thirdDay), thirdDay, 'skipped');
+  const fourthDay = '2026-11-30';
+  const opened = openStep(progress, fourthDay);
+  expect(honeyBalance(opened.checkIns)).toBe(2);
+  progress = closeStep(opened, fourthDay, 'completed');
+
+  const saved = decodeProgress(JSON.stringify({
+    ...progress,
+    checkIns: [...progress.checkIns, { day: '2026-12-10', challengeId: 'ask-a-question', status: 'completed' }],
+  }));
+  expect(honeyBalance(saved.checkIns)).toBe(4);
+  expect(completedJourneySteps(saved, 'connect').size).toBe(1);
 });

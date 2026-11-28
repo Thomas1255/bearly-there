@@ -9,7 +9,7 @@ import { bearPortraits } from './BearArt';
 import { challengeById } from './fixtures';
 import { MemoryTile } from './MemoryTile';
 import { Choice, SaveNotice } from './PreferenceFields';
-import { reflectionChoices, reflectOnStep, type Experience } from './progress';
+import { honeyPerExperience, reflectionChoices, reflectOnStep, type Experience } from './progress';
 import { usePrototype } from './PrototypeProvider';
 
 const celebration = FadeInUp.duration(420).reduceMotion(ReduceMotion.System);
@@ -28,15 +28,14 @@ export function StepResult({ experience }: { experience: Experience }) {
           <MemoryTile journey={challenge.journey} compact />
         </Animated.View>
       ) : null}
-      <BodyText>{complete ? '1 honey earned · A memory added' : '1 honey earned'}</BodyText>
+      <BodyText>{honeyPerExperience} honey earned{complete ? ' · A memory added' : ''}</BodyText>
       <View style={styles.actions}>
         <ActionLink label="Done" href="/" />
-        {complete ? (
-          <ActionLink label="View my honeycomb" href={{ pathname: '/honeycomb', params: { view: 'comb', focus: experience.day } }}
-            variant="outline" />
-        ) : (
-          <ActionLink label="View activity" href={{ pathname: '/honeycomb', params: { view: 'list' } }} variant="outline" />
-        )}
+        <ActionLink label={complete ? 'View my honeycomb' : 'View activity'} variant="outline"
+          href={{
+            pathname: '/honeycomb',
+            params: { view: complete ? 'comb' : 'list', journey: 'all', focus: experience.day, page: 'auto' },
+          }} />
       </View>
       {reflecting ? (
         <View style={styles.reflection}>

@@ -47,9 +47,14 @@ export function Heading({ children, section = false, style }: PropsWithChildren<
 }
 
 export function BodyText({
-  children, tone = 'body', style,
-}: PropsWithChildren<{ tone?: 'body' | 'muted' | 'label'; style?: StyleProp<TextStyle> }>) {
-  return <Text style={[tone === 'label' ? styles.eyebrow : tone === 'muted' ? styles.description : styles.body, style]}>
+  children, tone = 'body', style, accessibilityLiveRegion,
+}: PropsWithChildren<{
+  tone?: 'body' | 'muted' | 'label';
+  style?: StyleProp<TextStyle>;
+  accessibilityLiveRegion?: 'none' | 'polite' | 'assertive';
+}>) {
+  return <Text accessibilityLiveRegion={accessibilityLiveRegion}
+    style={[tone === 'label' ? styles.eyebrow : tone === 'muted' ? styles.description : styles.body, style]}>
     {children}
   </Text>;
 }

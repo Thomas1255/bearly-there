@@ -54,6 +54,12 @@ export function isExperience(entry: CheckIn | undefined): entry is Experience {
   return entry?.status === 'completed' || entry?.status === 'attempted';
 }
 
+export const honeyPerExperience = 1;
+
+export function honeyBalance(checkIns: readonly CheckIn[]) {
+  return checkIns.filter(isExperience).length * honeyPerExperience;
+}
+
 export function completedJourneySteps(progress: Progress, journey: Journey) {
   const completed = new Set<JourneyStepId>();
   for (const entry of progress.checkIns) {

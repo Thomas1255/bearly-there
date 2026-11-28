@@ -33,6 +33,12 @@ On Today, check that the full bear scene and the two main actions are easy to se
 
 Today starts with untried steps in order, revisits unfinished ones, and offers repeats after all seven are complete. Tiny Steps and time limits can bring up the smaller version automatically. All progress is saved on the device, including through days away.
 
+### Browse the Hive
+
+- Use **Comb** to open completed steps as cells. Use **List** to see completions and attempts with their dates. Tap an entry to reopen the exact challenge and any reflection you saved.
+- Filter by journey in either view. Once you have more than seven matching entries, tap **Older** or **Newer** to move between pages. A link from a save confirmation opens the page containing that entry, even after a late check-in.
+- Check that **Today** and **Hive** show the same honey total. Each saved completion or attempt earns one honey for its check-in. Reopening an entry leaves the total as it was.
+
 ```sh
 npm run lint
 npm run typecheck

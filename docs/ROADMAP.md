@@ -48,6 +48,14 @@ Lint, TypeScript, 15 automated tests, and Android and iOS bundle exports passed.
 
 Review all three maps and the tone of the challenges on a phone before the next phase. The [preview walkthrough](../README.md#review-the-seven-step-journeys) covers smaller steps, switching, and returning on a later day.
 
-## Phase 5 pending approval
+## Phase 5 rewards and Hive
 
-Expand the Hive so older memories remain easy to browse as users finish several journeys. Verify that rewards, repeat practice, and history work together across all three paths.
+Comb and List show seven entries per page, with controls to browse older and newer entries and filter by journey. Comb shows completed steps, while List includes attempts as well. Links from the result screen open the page containing the saved date. Each day has one saved outcome and earns one honey for a completion or an attempt. Today and Hive calculate the balance from those saved outcomes, which keeps rewards consistent across restarts and repeat practice.
+
+Lint, TypeScript, 17 automated tests, and Android and iOS bundle exports passed. The tests open an older memory from its result screen, distinguish repeated challenges by date, and verify that filtering leaves the honey total intact.
+
+Review both Hive views on a phone and check how easy it is to find a dated memory. The [Hive walkthrough](../README.md#browse-the-hive) covers paging, filtering, and the reward total.
+
+## Phase 6 pending approval
+
+Verify local save recovery and upgrades, add a confirmed reset, and explain on-device storage in the app.

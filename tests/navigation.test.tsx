@@ -10,10 +10,15 @@ import { progressStorageKey } from '../src/features/prototype/PrototypeProvider'
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
+const reanimated = jest.requireMock<typeof import('react-native-reanimated')>('react-native-reanimated');
+const useReducedMotion = jest.spyOn(reanimated, 'useReducedMotion');
+const withSequence = jest.spyOn(reanimated, 'withSequence');
 jest.setTimeout(20_000);
 
 beforeEach(async () => {
   await AsyncStorage.clear();
+  useReducedMotion.mockReturnValue(false);
+  withSequence.mockClear();
 });
 
 async function saveStartingPreferences() {
@@ -119,8 +124,10 @@ describe('the local challenge loop', () => {
     expect(screen.getByRole('header', { name: 'Practice the question on your own' })).toBeVisible();
     await fireEvent.press(screen.getByRole('button', { name: 'I Did It!' }));
     expect(await screen.findByText('1 honey earned · A memory added')).toBeVisible();
+    expect(withSequence).toHaveBeenCalledTimes(1);
     await fireEvent.press(screen.getByRole('button', { name: 'Add a reflection' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Easier than expected' }));
+    expect(withSequence).toHaveBeenCalledTimes(1);
     await fireEvent.press(screen.getByRole('link', { name: 'View my honeycomb' }));
     await fireEvent.press(await screen.findByRole('link', { name: /^Open memory for Practice the question on your own,/ }));
 
@@ -184,15 +191,35 @@ describe('the local challenge loop', () => {
     const session = await renderRouter('./src/app');
     await fireEvent.press(await screen.findByRole('button', { name: 'I Did It!' }));
     expect(await screen.findByText('1 honey earned · A memory added')).toBeVisible();
+    expect(withSequence).toHaveBeenCalledTimes(1);
     await session.unmount();
 
     await renderRouter('./src/app');
     expect(await screen.findByText('1 honey')).toBeVisible();
     expect(screen.queryByRole('button', { name: 'I Did It!' })).toBeNull();
+    expect(withSequence).toHaveBeenCalledTimes(1);
     await fireEvent.press(screen.getByLabelText('Hive'));
     expect(screen.getByText('1 of 7 steps in Connect completed')).toBeVisible();
     await fireEvent.press(screen.getByRole('link', { name: /^Open honeycomb for Ask one small question,/ }));
     expect(screen.getByText('Completed')).toBeVisible();
+  });
+
+  it('welcomes someone returning and records a completion with Reduce Motion on', async () => {
+    useReducedMotion.mockReturnValue(true);
+    const now = new Date();
+    await AsyncStorage.setItem(progressStorageKey, JSON.stringify({
+      preferences: { journey: 'connect', ...initialPace },
+      checkIns: [{
+        day: localDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 2)),
+        challengeId: 'ask-a-question',
+        status: 'completed',
+      }],
+    }));
+    await renderRouter('./src/app');
+    expect(await screen.findByText('Good to see you again.')).toBeVisible();
+    await fireEvent.press(await screen.findByRole('button', { name: 'I Did It!' }));
+    expect(await screen.findByText('1 honey earned · A memory added')).toBeVisible();
+    expect(withSequence).not.toHaveBeenCalled();
   });
 });
 
@@ -213,6 +240,7 @@ it('browses older Hive cells and filters saved attempts without changing the hon
   }));
   await renderRouter('./src/app', { initialUrl: '/challenge/2026-11-01' });
   await fireEvent.press(await screen.findByRole('link', { name: 'View my honeycomb' }));
+  expect(withSequence).not.toHaveBeenCalled();
   expect(await screen.findByText('10 honey')).toBeVisible();
   expect(screen.getByText('Showing 8–9 of 9 memories')).toBeVisible();
   await fireEvent.press(screen.getByRole('button', { name: 'Newer' }));

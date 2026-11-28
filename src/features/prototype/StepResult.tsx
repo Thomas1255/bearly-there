@@ -1,18 +1,19 @@
-import { useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp, ReduceMotion } from 'react-native-reanimated';
+import Animated, {
+  ReduceMotion, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming,
+} from 'react-native-reanimated';
 
+import celebrationBear from '../../../assets/bear-celebration.png';
 import { ActionButton, ActionLink } from '../../components/ActionLink';
 import { BodyText, Heading, Screen } from '../../components/Screen';
 import { colors, controls, spacing } from '../../theme/honey';
-import { bearPortraits } from './BearArt';
-import { challengeById } from './fixtures';
+import { challengeById, type Journey } from './fixtures';
 import { MemoryTile } from './MemoryTile';
 import { Choice, SaveNotice } from './PreferenceFields';
 import { honeyPerExperience, reflectionChoices, reflectOnStep, type Experience } from './progress';
 import { usePrototype } from './PrototypeProvider';
-
-const celebration = FadeInUp.duration(420).reduceMotion(ReduceMotion.System);
 
 export function StepResult({ experience }: { experience: Experience }) {
   const [reflecting, setReflecting] = useState(false);
@@ -21,13 +22,8 @@ export function StepResult({ experience }: { experience: Experience }) {
   const challenge = challengeById(experience.challengeId);
 
   return (
-    <Screen title="Step saved" description={complete ? 'You made a little room to try.' : 'You gave it a try.'}>
-      {complete ? (
-        <Animated.View entering={celebration} style={styles.celebration}>
-          <Image source={bearPortraits.connect} style={styles.bear} resizeMode="contain" accessible={false} />
-          <MemoryTile journey={challenge.journey} compact />
-        </Animated.View>
-      ) : null}
+    <Screen title="Step saved" description={complete ? 'You took a step forward.' : 'Giving it a try counts, too.'}>
+      {complete ? <Celebration day={experience.day} journey={challenge.journey} /> : null}
       <BodyText>{honeyPerExperience} honey earned{complete ? ' · A memory added' : ''}</BodyText>
       <View style={styles.actions}>
         <ActionLink label="Done" href="/" />
@@ -57,6 +53,32 @@ export function StepResult({ experience }: { experience: Experience }) {
           onPress={() => setReflecting(true)} />
       )}
     </Screen>
+  );
+}
+
+function Celebration({ day, journey }: { day: string; journey: Journey }) {
+  const { takeCelebration } = usePrototype();
+  const reducedMotion = useReducedMotion();
+  const scale = useSharedValue(1);
+  const pose = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+
+  useFocusEffect(useCallback(() => {
+    const fresh = takeCelebration(day);
+    if (fresh && !reducedMotion) {
+      scale.set(withSequence(ReduceMotion.System,
+        withTiming(1.06, { duration: 160 }),
+        withTiming(1, { duration: 240 }),
+      ));
+    }
+  }, [day, reducedMotion, scale, takeCelebration]));
+
+  return (
+    <View style={styles.celebration}>
+      <Animated.View style={pose}>
+        <Image source={celebrationBear} style={styles.bear} resizeMode="contain" accessible={false} />
+      </Animated.View>
+      <MemoryTile journey={journey} compact />
+    </View>
   );
 }
 

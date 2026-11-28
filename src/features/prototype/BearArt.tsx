@@ -1,4 +1,5 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
 import connectBear from '../../../assets/bear-connect.png';
 import exploreBear from '../../../assets/bear-explore.png';
@@ -15,12 +16,15 @@ export const journeyColors: Record<Journey, string> = {
   explore: colors.meadow,
 };
 
-export function HiveClearing() {
+const welcomeFade = FadeIn.duration(240).reduceMotion(ReduceMotion.System);
+
+export function HiveClearing({ welcomeBack = false }: { welcomeBack?: boolean }) {
   return (
-    <View style={styles.frame} testID="hive-clearing-frame">
+    <Animated.View key={welcomeBack ? 'welcome-back' : 'today'} entering={welcomeBack ? welcomeFade : undefined}
+      style={styles.frame} testID="hive-clearing-frame">
       <Image style={styles.illustration} source={hiveClearing} resizeMode="contain"
         alt="A smiling bear in a yellow scarf waves beside a woodland hive." />
-    </View>
+    </Animated.View>
   );
 }
 

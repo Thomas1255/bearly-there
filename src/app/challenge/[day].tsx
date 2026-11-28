@@ -13,7 +13,7 @@ import { colors, controls, spacing } from '../../theme/honey';
 
 export default function ChallengeScreen() {
   const { day, easier } = useLocalSearchParams<{ day: string; easier?: string }>();
-  const { progress, today, update, saving } = usePrototype();
+  const { progress, today, update, completeStep, saving } = usePrototype();
   const [manualPreview, setPreviewId] = useState<ChallengeId | null>();
   if (!progress) return null;
 
@@ -74,7 +74,7 @@ export default function ChallengeScreen() {
             <BodyText tone="muted">Put your phone down and try it when it feels right. This step will be here when you return.</BodyText>
             <View style={styles.actions}>
               <ActionButton label="I Did It!" icon="check" disabled={saving}
-                onPress={() => void update((current) => closeStep(current, day, 'completed'))} />
+                onPress={() => void completeStep(day)} />
               <ActionButton label="I tried" variant="outline" disabled={saving}
                 onPress={() => void update((current) => closeStep(current, day, 'attempted'))} />
             </View>

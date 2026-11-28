@@ -1,8 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useContext, useEffect, useRef, useState, type PropsWithChildren } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type PropsWithChildren } from 'react';
 import { AppState } from 'react-native';
 
-import { decodeProgress, emptyProgress, localDay, type Progress } from './progress';
+import { closeStep, decodeProgress, emptyProgress, localDay, openStep, type Progress } from './progress';
 
 export const progressStorageKey = 'bearly-there/prototype/v1';
 
@@ -14,6 +14,8 @@ type PrototypeStore = {
   saving: boolean;
   saveFailed: boolean;
   update: (edit: (progress: Progress) => Progress) => Promise<boolean>;
+  completeStep: (day: string, openIfNeeded?: boolean) => Promise<boolean>;
+  takeCelebration: (day: string) => boolean;
   resetProgress: () => Promise<boolean>;
 };
 
@@ -29,6 +31,12 @@ export function PrototypeProvider({ children }: PropsWithChildren) {
   const savedProgress = useRef<Progress | null>(null);
   const loadInFlight = useRef(true);
   const writeInFlight = useRef(false);
+  const celebrationDay = useRef<string | null>(null);
+  const takeCelebration = useCallback((day: string) => {
+    if (celebrationDay.current !== day) return false;
+    celebrationDay.current = null;
+    return true;
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -75,12 +83,13 @@ export function PrototypeProvider({ children }: PropsWithChildren) {
     setLoadAttempt((last) => last + 1);
   }
 
-  async function commit(next: Progress, persist: () => Promise<void>) {
+  async function commit(next: Progress, persist: () => Promise<void>, completedDay?: string) {
     if (writeInFlight.current) return false;
     writeInFlight.current = true;
     setSaving(true);
     try {
       await persist();
+      if (completedDay) celebrationDay.current = completedDay;
       savedProgress.current = next;
       setProgress(next);
       return true;
@@ -92,22 +101,27 @@ export function PrototypeProvider({ children }: PropsWithChildren) {
     }
   }
 
-  async function update(edit: (progress: Progress) => Progress) {
+  async function update(edit: (progress: Progress) => Progress, completedDay?: string) {
     const previous = savedProgress.current;
     if (!previous || writeInFlight.current) return false;
     const next = edit(previous);
     setSaveFailed(false);
     if (next === previous) return true;
 
-    const saved = await commit(next, () => AsyncStorage.setItem(progressStorageKey, JSON.stringify(next)));
+    const saved = await commit(next, () => AsyncStorage.setItem(progressStorageKey, JSON.stringify(next)), completedDay);
     if (!saved) setSaveFailed(true);
     return saved;
+  }
+
+  function completeStep(day: string, openIfNeeded = false) {
+    return update((current) => closeStep(openIfNeeded ? openStep(current, day) : current, day, 'completed'), day);
   }
 
   async function resetProgress() {
     if (loadInFlight.current || (!savedProgress.current && loadError !== 'invalid')) return false;
     const reset = await commit(emptyProgress, () => AsyncStorage.removeItem(progressStorageKey));
     if (reset) {
+      celebrationDay.current = null;
       setLoadError(null);
       setSaveFailed(false);
     }
@@ -115,7 +129,9 @@ export function PrototypeProvider({ children }: PropsWithChildren) {
   }
 
   return (
-    <PrototypeContext.Provider value={{ progress, loadError, retryLoad, today, saving, saveFailed, update, resetProgress }}>
+    <PrototypeContext.Provider value={{
+      progress, loadError, retryLoad, today, saving, saveFailed, update, resetProgress, completeStep, takeCelebration,
+    }}>
       {children}
     </PrototypeContext.Provider>
   );

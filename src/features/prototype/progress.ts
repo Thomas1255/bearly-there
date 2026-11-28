@@ -50,6 +50,14 @@ export function previousOpenStep(progress: Progress, today: string) {
     .sort((a, b) => b.day.localeCompare(a.day))[0];
 }
 
+export function isReturningAfterBreak(progress: Progress, today: string) {
+  if (!progress.checkIns.length) return false;
+  const yesterday = new Date(today + 'T12:00:00');
+  yesterday.setDate(yesterday.getDate() - 1);
+  const lastRecentDay = localDay(yesterday);
+  return progress.checkIns.every(({ day }) => day < lastRecentDay);
+}
+
 export function isExperience(entry: CheckIn | undefined): entry is Experience {
   return entry?.status === 'completed' || entry?.status === 'attempted';
 }

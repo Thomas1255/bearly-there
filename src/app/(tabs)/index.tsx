@@ -9,12 +9,14 @@ import { HiveClearing } from '../../features/prototype/BearArt';
 import { challengeById, challengeDuration, journeys } from '../../features/prototype/fixtures';
 import { MemoryTile } from '../../features/prototype/MemoryTile';
 import { SaveNotice } from '../../features/prototype/PreferenceFields';
-import { challengeForDay, checkInOn, closeStep, honeyBalance, isExperience, openStep, previousOpenStep } from '../../features/prototype/progress';
+import {
+  challengeForDay, checkInOn, honeyBalance, isExperience, isReturningAfterBreak, openStep, previousOpenStep,
+} from '../../features/prototype/progress';
 import { usePrototype } from '../../features/prototype/PrototypeProvider';
 import { card, colors, spacing } from '../../theme/honey';
 
 export default function TodayScreen() {
-  const { progress, today, update, saving } = usePrototype();
+  const { progress, today, update, completeStep, saving } = usePrototype();
   const router = useRouter();
   const navigation = useNavigation();
   const displayFont = useDisplayFont();
@@ -26,19 +28,18 @@ export default function TodayScreen() {
   const journey = challenge?.journey ?? progress.preferences.journey;
   const previous = previousOpenStep(progress, today);
   const honey = honeyBalance(progress.checkIns);
+  const welcomeBack = isReturningAfterBreak(progress, today);
 
   async function goToStep(action: 'view' | 'easier' | 'complete') {
-    const saved = await update((current) => {
-      const opened = openStep(current, today);
-      return action === 'complete' ? closeStep(opened, today, 'completed') : opened;
-    });
+    const saved = action === 'complete' ? await completeStep(today, true) : await update((current) => openStep(current, today));
     if (saved && navigation.isFocused()) {
       router.push({ pathname: '/challenge/[day]', params: { day: today, ...(action === 'easier' ? { easier: '1' } : {}) } });
     }
   }
 
   return (
-    <Screen topInset centered title="Bearly There" titleIcon={<HiveLogo size={38} />}>
+    <Screen topInset centered title="Bearly There" titleIcon={<HiveLogo size={38} />}
+      description={welcomeBack ? 'Good to see you again.' : undefined}>
       <View style={styles.statusRow}>
         <View style={styles.statusChip}>
           <AppIcon name="honey" color="#9A6004" />
@@ -49,7 +50,7 @@ export default function TodayScreen() {
           <Text style={[styles.statusText, displayFont]}>{journeys[journey].name}</Text>
         </View>
       </View>
-      <HiveClearing />
+      <HiveClearing welcomeBack={welcomeBack} />
       {step?.status === 'skipped' ? (
         <View style={styles.panel}>
           <Heading section>Today’s step</Heading>
@@ -96,7 +97,7 @@ export default function TodayScreen() {
       <SaveNotice />
       {previous ? (
         <View style={styles.panel}>
-          <Heading section>Finish a previous step</Heading>
+          <Heading section>A step you can come back to</Heading>
           <BodyText tone="muted">{challengeById(previous.challengeId).title}</BodyText>
           <ActionLink href={{ pathname: '/challenge/[day]', params: { day: previous.day } }}
             label="Return to previous step" variant="outline" />

@@ -9,6 +9,7 @@ import {
   decodeProgress,
   emptyProgress,
   honeyBalance,
+  isReturningAfterBreak,
   localDay,
   openStep,
   previousOpenStep,
@@ -118,6 +119,15 @@ it('leaves a skipped day closed and round-trips an optional reflection', () => {
 it('uses the local calendar date for daily check-ins', () => {
   expect(localDay(new Date(2026, 10, 27, 23, 59))).toBe(firstDay);
   expect(localDay(new Date(2026, 10, 28, 0, 0))).toBe(nextDay);
+});
+
+it('recognizes a return after a calendar day away, including across a month boundary', () => {
+  const opened = openStep(profile, '2026-11-30');
+  expect(isReturningAfterBreak(profile, '2026-12-02')).toBe(false);
+  expect(isReturningAfterBreak(opened, '2026-11-30')).toBe(false);
+  expect(isReturningAfterBreak(opened, '2026-12-01')).toBe(false);
+  expect(isReturningAfterBreak(opened, '2026-12-02')).toBe(true);
+  expect(isReturningAfterBreak(openStep(opened, '2026-12-02'), '2026-12-02')).toBe(false);
 });
 
 it('awards one honey per saved outcome across journeys, including repeat practice', () => {

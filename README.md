@@ -39,6 +39,14 @@ Today starts with untried steps in order, revisits unfinished ones, and offers r
 - Filter by journey in either view. Once you have more than seven matching entries, tap **Older** or **Newer** to move between pages. A link from a save confirmation opens the page containing that entry, even after a late check-in.
 - Check that **Today** and **Hive** show the same honey total. Each saved completion or attempt earns one honey for its check-in. Reopening an entry leaves the total as it was.
 
+### Review local saves
+
+- Save a step and reflection, fully close the app, then reopen it and find the memory in **Hive**. The same save format is used across preview updates.
+- Under **You**, open **Reset progress** and choose **Keep progress**. Check that the memory and honey balance are still there.
+- If you have a test profile you’re ready to erase, open **Reset progress** again and choose **Erase progress**. The app should return to onboarding and stay there after a restart.
+
+Bearly There reads and writes progress on the device. If loading fails, **Try again** attempts to read the existing save. If the app still can’t read that save, **Reset progress** lets you start over after confirming permanent deletion.
+
 ```sh
 npm run lint
 npm run typecheck

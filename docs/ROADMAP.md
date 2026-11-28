@@ -56,6 +56,14 @@ Lint, TypeScript, 17 automated tests, and Android and iOS bundle exports passed.
 
 Review both Hive views on a phone and check how easy it is to find a dated memory. The [Hive walkthrough](../README.md#browse-the-hive) covers paging, filtering, and the reward total.
 
-## Phase 6 pending approval
+## Phase 6 local persistence and recovery
 
-Verify local save recovery and upgrades, add a confirmed reset, and explain on-device storage in the app.
+Settings explains which progress is saved on the device and offers a confirmed reset. Reset erases only Bearly There’s save and returns to onboarding after storage reports success. The app can retry a temporary read failure and leaves an unreadable save in place until the user confirms a reset. It continues to read the original local save format.
+
+Lint, TypeScript, 20 automated tests, and Android and iOS bundle exports passed. Tests cover temporary read failure, an earlier save with a reflection, canceling a reset, and restarting after a successful reset. The on-device confirmation dialog remains for phone review.
+
+Review the cancel and confirm paths on a disposable profile. [Local save walkthrough](../README.md#review-local-saves)
+
+## Phase 7 pending approval
+
+Refine the bear’s welcome-back and celebration expressions, then review their timing and Reduce Motion behavior on a phone.

@@ -46,6 +46,7 @@ describe('app navigation', () => {
     expect(screen).toHavePathname('/journey/connect');
     expect(screen.getByRole('header', { name: 'Connect Journey' })).toBeVisible();
     expect(screen.getByText('Step 1 · Today’s step')).toBeVisible();
+    expect(screen.getByText('Step 7')).toBeVisible();
     await testRouter.back();
 
     await fireEvent.press(screen.getByLabelText('Hive'));
@@ -59,10 +60,18 @@ describe('app navigation', () => {
   });
 
   it('changes the pace on You and returns to Today', async () => {
-    await saveStartingPreferences();
+    const now = new Date();
+    await AsyncStorage.setItem(progressStorageKey, JSON.stringify({
+      preferences: { journey: 'connect', ...initialPace },
+      checkIns: ['ask-a-question', 'send-a-note', 'thank-someone'].map((challengeId, index) => ({
+        day: localDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - index - 1)),
+        status: 'completed',
+        challengeId,
+      })),
+    }));
     await renderRouter('./src/app');
 
-    await screen.findByRole('header', { name: 'Bearly There' });
+    expect(await screen.findByRole('header', { name: 'Think of one follow-up' })).toBeVisible();
     await fireEvent.press(screen.getByLabelText('You'));
 
     expect(screen).toHavePathname('/you');
@@ -74,7 +83,7 @@ describe('app navigation', () => {
 
     expect(screen).toHavePathname('/');
     expect(screen.getByRole('header', { name: 'Bearly There' })).toBeVisible();
-    expect(screen.getByRole('header', { name: 'Make time for a short catch-up' })).toBeVisible();
+    expect(screen.getByRole('header', { name: 'Ask a follow-up question' })).toBeVisible();
   });
 
   it('keeps Today available behind a direct Settings link', async () => {
@@ -119,6 +128,10 @@ describe('the local challenge loop', () => {
     await testRouter.back();
     expect(screen).toHavePathname('/honeycomb');
     expect(screen.getByRole('tab', { name: 'Comb', selected: true })).toBeVisible();
+    expect(screen.getByText('1 of 7 steps in Connect completed')).toBeVisible();
+    await fireEvent.press(screen.getByRole('link', { name: 'View journey' }));
+    expect(screen.getByText('Step 1 · Completed')).toBeVisible();
+    await testRouter.back();
     await fireEvent.press(screen.getByLabelText('Today'));
     expect(screen.getByRole('header', { name: 'Practice the question on your own' })).toBeVisible();
     await fireEvent.press(screen.getByRole('link', { name: 'View memory' }));
@@ -176,7 +189,7 @@ describe('the local challenge loop', () => {
     expect(await screen.findByText('1 honey')).toBeVisible();
     expect(screen.queryByRole('button', { name: 'I Did It!' })).toBeNull();
     await fireEvent.press(screen.getByLabelText('Hive'));
-    expect(screen.getByText('1 of your first 7 steps in Connect completed')).toBeVisible();
+    expect(screen.getByText('1 of 7 steps in Connect completed')).toBeVisible();
     await fireEvent.press(screen.getByRole('link', { name: 'Open honeycomb for Ask one small question' }));
     expect(screen.getByText('Completed')).toBeVisible();
   });

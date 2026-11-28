@@ -6,10 +6,10 @@ import { AppIcon } from '../../components/AppIcon';
 import { HiveLogo } from '../../components/HoneyCell';
 import { BodyText, Heading, Screen, useDisplayFont } from '../../components/Screen';
 import { HiveClearing } from '../../features/prototype/BearArt';
-import { challengeById, challengeDuration, journeys, suggestChallenge } from '../../features/prototype/fixtures';
+import { challengeById, challengeDuration, journeys } from '../../features/prototype/fixtures';
 import { MemoryTile } from '../../features/prototype/MemoryTile';
 import { SaveNotice } from '../../features/prototype/PreferenceFields';
-import { checkInOn, closeStep, isExperience, openStep, previousOpenStep } from '../../features/prototype/progress';
+import { challengeForDay, checkInOn, closeStep, isExperience, openStep, previousOpenStep } from '../../features/prototype/progress';
 import { usePrototype } from '../../features/prototype/PrototypeProvider';
 import { card, colors, spacing } from '../../theme/honey';
 
@@ -21,8 +21,9 @@ export default function TodayScreen() {
   if (!progress?.preferences) return null;
 
   const step = checkInOn(progress, today);
-  const challengeId = step?.challengeId ?? suggestChallenge(progress.preferences);
+  const challengeId = step?.challengeId ?? challengeForDay(progress, today);
   const challenge = challengeId ? challengeById(challengeId) : undefined;
+  const journey = challenge?.journey ?? progress.preferences.journey;
   const previous = previousOpenStep(progress, today);
   const honey = progress.checkIns.filter(isExperience).length;
 
@@ -44,8 +45,8 @@ export default function TodayScreen() {
           <Text style={[styles.statusText, displayFont]}>{honey} honey</Text>
         </View>
         <View style={styles.statusChip}>
-          <AppIcon name={progress.preferences.journey} />
-          <Text style={[styles.statusText, displayFont]}>{journeys[progress.preferences.journey].name}</Text>
+          <AppIcon name={journey} />
+          <Text style={[styles.statusText, displayFont]}>{journeys[journey].name}</Text>
         </View>
       </View>
       <HiveClearing />
@@ -70,7 +71,9 @@ export default function TodayScreen() {
         <>
           <View style={styles.panel}>
             <View style={styles.stepHeader}>
-              <Text style={[styles.statusText, displayFont]}>Today’s step</Text>
+              <Text style={[styles.statusText, displayFont]}>
+                {challengeId === challenge.journeyStepId ? 'Today’s step' : 'Today’s smaller step'}
+              </Text>
               <ActionButton label={step ? 'Return to your step' : 'View challenge'} variant="quiet"
                 onPress={() => void goToStep('view')} disabled={saving} />
             </View>

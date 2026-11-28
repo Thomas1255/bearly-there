@@ -8,8 +8,8 @@ import { BodyText, Heading, Screen, useDisplayFont } from '../../components/Scre
 import { Button } from '../../components/reacticx/Button';
 import { SegmentedControl } from '../../components/reacticx/SegmentedControl';
 import { bearPortraits, Meadow } from '../../features/prototype/BearArt';
-import { challengeById, journeys } from '../../features/prototype/fixtures';
-import { formattedDay, isExperience, type Experience } from '../../features/prototype/progress';
+import { challengeById, journeys, journeySteps } from '../../features/prototype/fixtures';
+import { completedJourneySteps, formattedDay, isExperience, type Experience } from '../../features/prototype/progress';
 import { usePrototype } from '../../features/prototype/PrototypeProvider';
 import { card, colors, controls, spacing, typography } from '../../theme/honey';
 
@@ -28,7 +28,8 @@ export default function HoneycombScreen() {
   const history = (progress?.checkIns ?? []).filter(isExperience).sort((a, b) => b.day.localeCompare(a.day));
   const finished = history.filter(({ status }) => status === 'completed');
   const selected = finished.find(({ day }) => day === focus) ?? finished[0];
-  const journeyTotal = finished.filter(({ challengeId }) => challengeById(challengeId).journey === journey).length;
+  const completed = progress && journey ? completedJourneySteps(progress, journey) : undefined;
+  const steps = journey ? journeySteps(journey) : [];
 
   return (
     <Screen topInset centered title="Your Hive" description="A collection of your small wins."
@@ -71,9 +72,9 @@ export default function HoneycombScreen() {
             <>
               <View style={styles.panel}>
                 <Heading section>Journey progress</Heading>
-                <BodyText>{Math.min(journeyTotal, 7)} of your first 7 steps in {journeys[journey].name} completed</BodyText>
+                <BodyText>{completed?.size ?? 0} of {steps.length} steps in {journeys[journey].name} completed</BodyText>
                 <View style={styles.progress}>
-                  {Array.from({ length: 7 }, (_, index) => <HoneyCell key={index} size={26} filled={index < journeyTotal} />)}
+                  {steps.map((id) => <HoneyCell key={id} size={26} filled={completed?.has(id)} />)}
                 </View>
               </View>
               <View style={styles.journey}>

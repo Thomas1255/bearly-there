@@ -6,7 +6,7 @@ import { BodyText, useDisplayFont } from '../../components/Screen';
 import { Button } from '../../components/reacticx/Button';
 import { card, colors, spacing, typography } from '../../theme/honey';
 import { bearPortraits, journeyColors } from './BearArt';
-import { initialPace, journeys, type Journey, type Preferences } from './fixtures';
+import { initialPace, journeyIds, journeys, type Journey, type Preferences } from './fixtures';
 import { usePrototype } from './PrototypeProvider';
 
 type ChoiceProps = {
@@ -41,8 +41,6 @@ export function Choice({ label, description, checked, disabled, onPress, leading
     </Button>
   );
 }
-
-const journeyIds = ['connect', 'grow', 'explore'] as const;
 
 export function JourneyChoices({ selected, onSelect, disabled }: {
   selected: Journey | null;

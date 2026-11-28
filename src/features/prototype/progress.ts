@@ -1,9 +1,12 @@
 import {
   challengeById,
+  challengeForPace,
   isChallengeId,
   journeys,
-  suggestChallenge,
+  journeySteps,
   type ChallengeId,
+  type Journey,
+  type JourneyStepId,
   type Preferences,
 } from './fixtures';
 
@@ -51,6 +54,45 @@ export function isExperience(entry: CheckIn | undefined): entry is Experience {
   return entry?.status === 'completed' || entry?.status === 'attempted';
 }
 
+export function completedJourneySteps(progress: Progress, journey: Journey) {
+  const completed = new Set<JourneyStepId>();
+  for (const entry of progress.checkIns) {
+    if (entry.status !== 'completed') continue;
+    const challenge = challengeById(entry.challengeId);
+    if (challenge.journey === journey) completed.add(challenge.journeyStepId);
+  }
+  return completed;
+}
+
+function suggestStep(
+  progress: Progress, day: string, preferences: Preferences, exclude?: JourneyStepId,
+) {
+  const completed = new Set<JourneyStepId>();
+  const lastSeen = new Map<JourneyStepId, string>();
+  for (const entry of progress.checkIns) {
+    if (entry.day >= day || entry.status === 'skipped') continue;
+    const { journey, journeyStepId } = challengeById(entry.challengeId);
+    if (journey !== preferences.journey) continue;
+
+    if (entry.status === 'completed') completed.add(journeyStepId);
+    if (entry.day > (lastSeen.get(journeyStepId) ?? '')) lastSeen.set(journeyStepId, entry.day);
+  }
+
+  const [next] = journeySteps(preferences.journey)
+    .filter((id) => id !== exclude)
+    .sort((a, b) => (
+      Number(completed.has(a)) - Number(completed.has(b)) ||
+      (lastSeen.get(a) ?? '').localeCompare(lastSeen.get(b) ?? '')
+    ));
+  return next ? challengeForPace(next, preferences) : undefined;
+}
+
+export function challengeForDay(progress: Progress, day: string) {
+  const existing = checkInOn(progress, day);
+  if (existing) return existing.challengeId;
+  return progress.preferences ? suggestStep(progress, day, progress.preferences) : undefined;
+}
+
 function setCheckIn(progress: Progress, entry: CheckIn): Progress {
   return {
     ...progress,
@@ -59,18 +101,16 @@ function setCheckIn(progress: Progress, entry: CheckIn): Progress {
 }
 
 export function openStep(progress: Progress, day: string): Progress {
-  if (checkInOn(progress, day) || !progress.preferences) return progress;
-  const challengeId = suggestChallenge(progress.preferences);
+  if (checkInOn(progress, day)) return progress;
+  const challengeId = challengeForDay(progress, day);
   return challengeId ? setCheckIn(progress, { day, challengeId, status: 'opened' }) : progress;
 }
 
 export function alternateStep(progress: Progress, day: string) {
   const step = checkInOn(progress, day);
   if (step?.status !== 'opened' || !progress.preferences) return;
-  return suggestChallenge(
-    { ...progress.preferences, journey: challengeById(step.challengeId).journey },
-    step.challengeId,
-  );
+  const { journey, journeyStepId } = challengeById(step.challengeId);
+  return suggestStep(progress, day, { ...progress.preferences, journey }, journeyStepId);
 }
 
 export function chooseStep(progress: Progress, day: string, challengeId: ChallengeId): Progress {

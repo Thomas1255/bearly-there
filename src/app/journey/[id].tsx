@@ -5,8 +5,8 @@ import { ActionLink } from '../../components/ActionLink';
 import { HoneyCell } from '../../components/HoneyCell';
 import { BodyText, Heading, Screen } from '../../components/Screen';
 import { bearPortraits, journeyColors, Meadow } from '../../features/prototype/BearArt';
-import { challengeById, journeys, journeySteps, suggestChallenge, type Journey } from '../../features/prototype/fixtures';
-import { checkInOn } from '../../features/prototype/progress';
+import { challengeById, journeys, journeySteps, type Journey } from '../../features/prototype/fixtures';
+import { challengeForDay, checkInOn, completedJourneySteps } from '../../features/prototype/progress';
 import { usePrototype } from '../../features/prototype/PrototypeProvider';
 import { card, colors, spacing } from '../../theme/honey';
 
@@ -17,12 +17,10 @@ export default function JourneyPathScreen() {
   if (typeof id !== 'string' || !Object.hasOwn(journeys, id)) return <Redirect href="/journeys" />;
 
   const todaysStep = checkInOn(progress, today);
-  const openId = todaysStep?.status === 'opened' ? todaysStep.challengeId : undefined;
-  const currentId = todaysStep ? openId : suggestChallenge(progress.preferences);
-  const completed = new Set(progress.checkIns.filter(({ status }) => status === 'completed')
-    .map(({ challengeId }) => challengeId));
-  const steps = journeySteps[id];
-  const smallerCurrent = openId && challengeById(openId).journey === id && !steps.includes(openId) ? openId : null;
+  const currentId = !todaysStep || todaysStep.status === 'opened' ? challengeForDay(progress, today) : undefined;
+  const currentStep = currentId ? challengeById(currentId) : undefined;
+  const completed = completedJourneySteps(progress, id);
+  const steps = journeySteps(id);
 
   return (
     <Screen title={journeys[id].name + ' Journey'} description={journeys[id].description} footer={<Meadow />}
@@ -31,28 +29,22 @@ export default function JourneyPathScreen() {
           <Image source={bearPortraits[id]} style={styles.portrait} accessible={false} resizeMode="contain" />
         </View>
       }>
-      {smallerCurrent ? (
-        <View style={styles.active}>
-          <Heading section>Today’s smaller step</Heading>
-          <BodyText>{challengeById(smallerCurrent).title}</BodyText>
-          <ActionLink href="/" label="Open Today" variant="quiet" />
-        </View>
-      ) : null}
       <View>
         {steps.map((stepId, index) => {
           const done = completed.has(stepId);
-          const todayStep = stepId === currentId;
+          const todayStep = currentStep?.journeyStepId === stepId ? currentStep : undefined;
           return (
             <View key={stepId} style={styles.stepRow}>
               <View style={styles.marker}>
                 {index < steps.length - 1 ? <View style={styles.connector} /> : null}
-                <HoneyCell size={48} filled={done || todayStep} symbol={done ? 'check' : undefined} />
+                <HoneyCell size={48} filled={done || !!todayStep} symbol={done ? 'check' : undefined} />
               </View>
               <View style={[styles.stepBody, todayStep ? styles.active : null]}>
                 <BodyText tone="label">
                   Step {index + 1}{todayStep ? ' · Today’s step' : done ? ' · Completed' : ''}
                 </BodyText>
                 <Heading section style={styles.stepTitle}>{challengeById(stepId).title}</Heading>
+                {todayStep && currentId !== stepId ? <BodyText>Smaller version · {todayStep.title}</BodyText> : null}
                 {todayStep ? <ActionLink href="/" label="Open Today" variant="quiet" /> : null}
               </View>
             </View>

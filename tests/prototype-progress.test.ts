@@ -1,8 +1,11 @@
-import { initialPace, suggestChallenge } from '../src/features/prototype/fixtures';
+import { challengeById, initialPace, journeyIds, journeySteps, type Preferences } from '../src/features/prototype/fixtures';
 import {
+  alternateStep,
+  challengeForDay,
   checkInOn,
   chooseStep,
   closeStep,
+  completedJourneySteps,
   decodeProgress,
   emptyProgress,
   localDay,
@@ -16,13 +19,73 @@ const profile: Progress = { ...emptyProgress, preferences: { journey: 'connect',
 const firstDay = '2026-11-27';
 const nextDay = '2026-11-28';
 
-it('picks a curated suggestion that fits the journey, comfort, and time', () => {
-  const gentle = { journey: 'connect', ...initialPace } as const;
-  expect(suggestChallenge(gentle)).toBe('ask-a-question');
-  expect(suggestChallenge(gentle, 'ask-a-question')).toBe('send-a-note');
-  expect(suggestChallenge({ ...gentle, comfort: 'stretch' })).toBe('ask-a-follow-up');
-  expect(suggestChallenge({ ...gentle, comfort: 'stretch', minutes: 15 })).toBe('catch-up');
-  expect(suggestChallenge({ ...gentle, journey: 'grow' })).toBe('clear-a-small-space');
+const paces = [initialPace, { comfort: 'stretch', minutes: 5 }, { comfort: 'stretch', minutes: 15 }] as const;
+
+it.each(journeyIds)('offers seven distinct %s steps with alternatives, then rotates for more practice', (journey) => {
+  const steps = journeySteps(journey);
+  expect(new Set(steps).size).toBe(7);
+  const alternatives = new Set();
+
+  for (const pace of paces) {
+    let progress: Progress = { ...emptyProgress, preferences: { journey, ...pace } };
+    steps.forEach((stepId, index) => {
+      const day = localDay(new Date(2026, 10, 27 + index));
+      const suggestion = challengeForDay(progress, day);
+      if (!suggestion) throw new Error('Expected a daily suggestion');
+      const challenge = challengeById(suggestion);
+      const base = challengeById(stepId);
+      if (!base.easier) throw new Error('Expected an easier alternative');
+      const easier = challengeById(base.easier);
+      const fitsPace = base.minutes[1] <= pace.minutes && (pace.comfort === 'stretch' || base.comfort === 'gentle');
+      alternatives.add(base.easier);
+      expect(easier.journeyStepId).toBe(stepId);
+      expect(easier.setting).toBe('On your own');
+      expect(easier.minutes[1]).toBeLessThanOrEqual(2);
+      expect(suggestion).toBe(fitsPace ? stepId : base.easier);
+      expect(challenge.journey).toBe(journey);
+      expect(challenge.minutes[1]).toBeLessThanOrEqual(pace.minutes);
+      progress = closeStep(openStep(progress, day), day, 'completed');
+    });
+    expect(completedJourneySteps(progress, journey)).toEqual(new Set(steps));
+    expect(challengeForDay(progress, '2026-12-04')).toBe(steps[0]);
+    expect(completedJourneySteps(
+      closeStep(openStep(progress, '2026-12-04'), '2026-12-04', 'completed'), journey,
+    ).size).toBe(7);
+  }
+  expect(alternatives.size).toBe(7);
+});
+
+it('continues each journey after time away and keeps an opened step stable across switches', () => {
+  const completed = closeStep(openStep(profile, firstDay), firstDay, 'completed');
+  const afterGap = '2026-12-12';
+  const queued = openStep(completed, afterGap);
+  expect(challengeForDay(queued, afterGap)).toBe('send-a-note');
+  const grow: Preferences = { journey: 'grow', comfort: 'stretch', minutes: 15 };
+  const switched = { ...queued, preferences: grow };
+  expect(challengeForDay(switched, afterGap)).toBe('send-a-note');
+  expect(alternateStep(switched, afterGap)).toBe('thank-someone');
+  const newDay = '2026-12-14';
+  const completedGrow = closeStep(openStep(switched, newDay), newDay, 'completed');
+  expect(checkInOn(completedGrow, newDay)?.challengeId).toBe('clear-a-small-space');
+
+  const settled = closeStep(completedGrow, afterGap, 'completed');
+  const returned = { ...settled, preferences: profile.preferences };
+  expect(challengeForDay(returned, '2026-12-15')).toBe('thank-someone');
+  expect(completedJourneySteps(returned, 'connect').size).toBe(2);
+  expect(completedJourneySteps(returned, 'grow').size).toBe(1);
+});
+
+it('preserves the actual easier challenge in history and counts its journey step just once', () => {
+  const saved = decodeProgress(JSON.stringify({
+    preferences: profile.preferences,
+    checkIns: [
+      { day: firstDay, status: 'completed', challengeId: 'practice-the-question' },
+      { day: nextDay, status: 'completed', challengeId: 'ask-a-question' },
+    ],
+  }));
+  expect(checkInOn(saved, firstDay)?.challengeId).toBe('practice-the-question');
+  expect(completedJourneySteps(saved, 'connect')).toEqual(new Set(['ask-a-question']));
+  expect(challengeForDay(saved, '2026-11-29')).toBe('send-a-note');
 });
 
 it('remembers the chosen easier step across days and records one outcome', () => {
@@ -41,7 +104,10 @@ it('remembers the chosen easier step across days and records one outcome', () =>
 it('leaves a skipped day closed and round-trips an optional reflection', () => {
   const skipped = closeStep(openStep(profile, firstDay), firstDay, 'skipped');
   expect(openStep(skipped, firstDay)).toBe(skipped);
+  expect(challengeForDay(skipped, nextDay)).toBe('ask-a-question');
   const attempted = closeStep(openStep(skipped, nextDay), nextDay, 'attempted');
+  expect(completedJourneySteps(attempted, 'connect').size).toBe(0);
+  expect(challengeForDay(attempted, '2026-11-29')).toBe('send-a-note');
   const reflected = reflectOnStep(attempted, nextDay, 'About what I expected');
   expect(decodeProgress(JSON.stringify(reflected))).toEqual(reflected);
   expect(decodeProgress(null)).toEqual(emptyProgress);

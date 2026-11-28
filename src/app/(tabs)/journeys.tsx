@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import { ActionButton } from '../../components/ActionLink';
+import { ActionButton, ActionLink } from '../../components/ActionLink';
 import { BodyText, Screen } from '../../components/Screen';
 import { journeys, type Journey } from '../../features/prototype/fixtures';
 import { JourneyChoices, SaveNotice } from '../../features/prototype/PreferenceFields';
 import { usePrototype } from '../../features/prototype/PrototypeProvider';
+import { spacing } from '../../theme/honey';
 
 export default function JourneysScreen() {
   const { progress, update, saving } = usePrototype();
@@ -22,13 +24,22 @@ export default function JourneysScreen() {
   }
 
   return (
-    <Screen title="Three ways to begin" description="Choose a journey for your next suggestion.">
+    <Screen topInset title="Journeys" description="Pick a path to explore.">
       <JourneyChoices selected={selected} onSelect={setSelection} disabled={saving} />
       <BodyText tone="label">Current journey · {journeys[currentJourney].name}</BodyText>
       <SaveNotice />
-      {selected !== currentJourney ? (
-        <ActionButton label="Choose this journey" onPress={() => void chooseJourney()} disabled={saving} />
-      ) : null}
+      <View style={styles.actions}>
+        <ActionLink href={{ pathname: '/journey/[id]', params: { id: selected } }}
+          label={'View ' + journeys[selected].name + ' Journey'} icon="route" fullWidth
+          variant={selected === currentJourney ? 'primary' : 'outline'} />
+        {selected !== currentJourney ? (
+          <ActionButton label="Choose this journey" fullWidth onPress={() => void chooseJourney()} disabled={saving} />
+        ) : null}
+      </View>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  actions: { gap: spacing.control },
+});

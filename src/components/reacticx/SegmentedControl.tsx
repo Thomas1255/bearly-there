@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { colors, controls, spacing, typography } from '../../theme/window-seat';
+import { colors, controls, spacing, typography } from '../../theme/honey';
 
 type Segment<Value extends string> = { value: Value; label: string };
 
@@ -70,7 +70,7 @@ export function SegmentedControl<Value extends string>({
 const styles = StyleSheet.create({
   track: {
     padding: spacing.tight,
-    backgroundColor: colors.plumWash,
+    backgroundColor: colors.honeyWash,
     borderColor: colors.divider,
     borderWidth: 1,
     borderRadius: controls.radius,

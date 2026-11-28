@@ -2,9 +2,9 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { ActionButton } from '../components/ActionLink';
-import { Screen, WindowSeatTypeface } from '../components/Screen';
+import { HoneyTypeface, Screen } from '../components/Screen';
 import { PrototypeProvider, usePrototype } from '../features/prototype/PrototypeProvider';
-import { colors } from '../theme/window-seat';
+import { colors } from '../theme/honey';
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -12,12 +12,12 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   return (
-    <WindowSeatTypeface>
+    <HoneyTypeface>
       <PrototypeProvider>
         <StatusBar style="dark" />
         <RootNavigator />
       </PrototypeProvider>
-    </WindowSeatTypeface>
+    </HoneyTypeface>
   );
 }
 
@@ -46,6 +46,7 @@ function RootNavigator() {
       <Stack.Protected guard={onboarded}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="journey/[id]" options={{ title: 'Journeys' }} />
         <Stack.Screen name="challenge/[day]" options={{ title: 'Your step' }} />
         <Stack.Screen name="memory/[day]" options={{ title: 'Your experience' }} />
       </Stack.Protected>

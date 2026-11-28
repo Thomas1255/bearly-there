@@ -1,7 +1,7 @@
 export const journeys = {
-  connect: { name: 'Connect', description: 'Practice talking with people.' },
-  grow: { name: 'Grow', description: 'Try an everyday skill.' },
-  explore: { name: 'Explore', description: 'Notice something new in a familiar place.' },
+  connect: { name: 'Connect', description: 'Build confidence one conversation at a time.' },
+  grow: { name: 'Grow', description: 'Learn a skill and build everyday independence.' },
+  explore: { name: 'Explore', description: 'Try new things and make time for curiosity.' },
 } as const;
 
 export type Journey = keyof typeof journeys;
@@ -122,6 +122,12 @@ const suggestions: Record<Journey, readonly ChallengeId[]> = {
   connect: ['catch-up', 'ask-a-follow-up', 'ask-a-question', 'send-a-note'],
   grow: ['clear-a-small-space'],
   explore: ['look-closely'],
+};
+
+export const journeySteps: Record<Journey, readonly ChallengeId[]> = {
+  connect: ['ask-a-question', 'send-a-note', 'ask-a-follow-up', 'catch-up'],
+  grow: suggestions.grow,
+  explore: suggestions.explore,
 };
 
 export function challengeById(id: ChallengeId) {

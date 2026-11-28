@@ -1,14 +1,18 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
+import Animated, { FadeInUp, ReduceMotion } from 'react-native-reanimated';
 
 import { ActionButton, ActionLink } from '../../components/ActionLink';
 import { BodyText, Heading, Screen } from '../../components/Screen';
-import { spacing } from '../../theme/window-seat';
+import { colors, controls, spacing } from '../../theme/honey';
+import { bearPortraits } from './BearArt';
 import { challengeById } from './fixtures';
 import { MemoryTile } from './MemoryTile';
 import { Choice, SaveNotice } from './PreferenceFields';
 import { reflectionChoices, reflectOnStep, type Experience } from './progress';
 import { usePrototype } from './PrototypeProvider';
+
+const celebration = FadeInUp.duration(420).reduceMotion(ReduceMotion.System);
 
 export function StepResult({ experience }: { experience: Experience }) {
   const [reflecting, setReflecting] = useState(false);
@@ -18,7 +22,12 @@ export function StepResult({ experience }: { experience: Experience }) {
 
   return (
     <Screen title="Step saved" description={complete ? 'You made a little room to try.' : 'You gave it a try.'}>
-      {complete ? <MemoryTile journey={challenge.journey} compact /> : null}
+      {complete ? (
+        <Animated.View entering={celebration} style={styles.celebration}>
+          <Image source={bearPortraits.connect} style={styles.bear} resizeMode="contain" accessible={false} />
+          <MemoryTile journey={challenge.journey} compact />
+        </Animated.View>
+      ) : null}
       <BodyText>{complete ? '1 honey earned · A memory added' : '1 honey earned'}</BodyText>
       <View style={styles.actions}>
         <ActionLink label="Done" href="/" />
@@ -53,6 +62,16 @@ export function StepResult({ experience }: { experience: Experience }) {
 }
 
 const styles = StyleSheet.create({
+  celebration: {
+    borderRadius: controls.radius,
+    backgroundColor: colors.honeyWash,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingTop: spacing.medium,
+    gap: spacing.medium,
+  },
+  bear: { width: 120, height: 130 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.small },
   reflection: { gap: spacing.control },
 });

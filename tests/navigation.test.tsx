@@ -27,9 +27,9 @@ describe('app navigation', () => {
     await saveStartingPreferences();
     await renderRouter('./src/app');
 
-    expect(await screen.findByRole('header', { name: 'Good to see you.' })).toBeVisible();
-    expect(screen.getByTestId('window-seat-frame')).toHaveStyle({ width: '100%', aspectRatio: 16 / 9 });
-    expect(screen.getByLabelText('A blue bear wearing a rust scarf sits beside a rainy window.')).toHaveStyle({
+    expect(await screen.findByRole('header', { name: 'Bearly There' })).toBeVisible();
+    expect(screen.getByTestId('hive-clearing-frame')).toHaveStyle({ width: '100%', aspectRatio: 2 });
+    expect(screen.getByLabelText('A smiling bear in a yellow scarf waves beside a woodland hive.')).toHaveStyle({
       position: 'absolute',
       width: '100%',
       height: '100%',
@@ -42,32 +42,38 @@ describe('app navigation', () => {
       expect(screen.getByRole('radio', { name })).toBeVisible();
     }
 
-    await fireEvent.press(screen.getByLabelText('Honeycomb'));
+    await fireEvent.press(screen.getByRole('link', { name: 'View Connect Journey' }));
+    expect(screen).toHavePathname('/journey/connect');
+    expect(screen.getByRole('header', { name: 'Connect Journey' })).toBeVisible();
+    expect(screen.getByText('Step 1 · Today’s step')).toBeVisible();
+    await testRouter.back();
+
+    await fireEvent.press(screen.getByLabelText('Hive'));
 
     expect(screen).toHavePathname('/honeycomb');
-    expect(screen.getByRole('header', { name: 'Your honeycomb' })).toBeVisible();
+    expect(screen.getByRole('header', { name: 'Your Hive' })).toBeVisible();
 
     await fireEvent.press(screen.getByLabelText('Today'));
 
     expect(screen).toHavePathname('/');
   });
 
-  it('returns to Today after opening Settings', async () => {
+  it('changes the pace on You and returns to Today', async () => {
     await saveStartingPreferences();
     await renderRouter('./src/app');
 
-    await fireEvent.press(await screen.findByRole('link', { name: 'Settings' }));
+    await screen.findByRole('header', { name: 'Bearly There' });
+    await fireEvent.press(screen.getByLabelText('You'));
 
-    expect(screen).toHavePathname('/settings');
+    expect(screen).toHavePathname('/you');
     expect(screen.getByRole('header', { name: 'Challenge preferences' })).toBeVisible();
 
-    await fireEvent.press(screen.getByRole('radio', { name: 'Try a small stretch' }));
-    await fireEvent.press(screen.getByRole('radio', { name: 'Up to 15 minutes' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Big Steps' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Save preferences' }));
-    await testRouter.back();
+    await fireEvent.press(screen.getByLabelText('Today'));
 
     expect(screen).toHavePathname('/');
-    expect(screen.getByRole('header', { name: 'Good to see you.' })).toBeVisible();
+    expect(screen.getByRole('header', { name: 'Bearly There' })).toBeVisible();
     expect(screen.getByRole('header', { name: 'Make time for a short catch-up' })).toBeVisible();
   });
 
@@ -87,13 +93,13 @@ describe('app navigation', () => {
 describe('the local challenge loop', () => {
   it('keeps an easier step across restarts and opens its first honeycomb memory', async () => {
     const firstVisit = await renderRouter('./src/app');
-    expect(await screen.findByRole('header', { name: 'Choose a journey' })).toBeVisible();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Get Started' }));
+    expect(screen.getByRole('header', { name: 'What do you want to focus on first?' })).toBeVisible();
     await fireEvent.press(screen.getByRole('radio', { name: 'Connect' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
-    expect(screen.getByRole('radio', { name: 'Up to 5 minutes', checked: true })).toBeVisible();
+    expect(screen.getByRole('radio', { name: 'Tiny Steps', checked: true })).toBeVisible();
     await fireEvent.press(screen.getByRole('button', { name: 'See my first challenge' }));
-    await fireEvent.press(await screen.findByRole('button', { name: 'View challenge' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Make it smaller' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Make It Easier' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Use this step' }));
     expect(await screen.findByRole('header', { name: 'Practice the question on your own' })).toBeVisible();
     await firstVisit.unmount();
@@ -101,7 +107,7 @@ describe('the local challenge loop', () => {
     await renderRouter('./src/app');
     await fireEvent.press(await screen.findByRole('button', { name: 'Return to your step' }));
     expect(screen.getByRole('header', { name: 'Practice the question on your own' })).toBeVisible();
-    await fireEvent.press(screen.getByRole('button', { name: 'I did it' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'I Did It!' }));
     expect(await screen.findByText('1 honey earned · A memory added')).toBeVisible();
     await fireEvent.press(screen.getByRole('button', { name: 'Add a reflection' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Easier than expected' }));
@@ -157,5 +163,21 @@ describe('the local challenge loop', () => {
 
     expect(await screen.findByText('All good. Take the day at your pace.')).toBeVisible();
     expect(screen).toHavePathname('/');
+  });
+
+  it('records only one completion from the Today shortcut and fills a hive cell', async () => {
+    await saveStartingPreferences();
+    const session = await renderRouter('./src/app');
+    await fireEvent.press(await screen.findByRole('button', { name: 'I Did It!' }));
+    expect(await screen.findByText('1 honey earned · A memory added')).toBeVisible();
+    await session.unmount();
+
+    await renderRouter('./src/app');
+    expect(await screen.findByText('1 honey')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'I Did It!' })).toBeNull();
+    await fireEvent.press(screen.getByLabelText('Hive'));
+    expect(screen.getByText('1 of your first 7 steps in Connect completed')).toBeVisible();
+    await fireEvent.press(screen.getByRole('link', { name: 'Open honeycomb for Ask one small question' }));
+    expect(screen.getByText('Completed')).toBeVisible();
   });
 });

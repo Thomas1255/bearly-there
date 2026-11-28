@@ -1,23 +1,31 @@
 import { Link, type Href } from 'expo-router';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, controls, spacing, typography } from '../theme/window-seat';
+import { colors, controls, spacing, typography } from '../theme/honey';
+import { AppIcon, type IconName } from './AppIcon';
 import { Button } from './reacticx/Button';
+import { useDisplayFont } from './Screen';
 
 type ActionAppearance = {
   label: string;
   variant?: 'primary' | 'outline' | 'quiet';
   fullWidth?: boolean;
+  icon?: IconName;
+  iconOnly?: boolean;
 };
 
 type ActionProps = ActionAppearance & {
   disabled?: boolean;
 } & ({ href: Href; onPress?: never } | { href?: never; onPress: () => void });
 
-function Action({ href, label, variant = 'primary', fullWidth, disabled, onPress }: ActionProps) {
+function Action({ href, label, variant = 'primary', fullWidth, icon, iconOnly, disabled, onPress }: ActionProps) {
+  const displayFont = useDisplayFont();
+  const tint = variant === 'primary' ? colors.ink : colors.action;
+  const graphic = icon ? <AppIcon name={icon} color={tint} /> : null;
   const control = (
     <Button
       accessibilityRole={href ? 'link' : 'button'}
+      accessibilityLabel={label}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
@@ -25,11 +33,14 @@ function Action({ href, label, variant = 'primary', fullWidth, disabled, onPress
         styles.link,
         styles[variant],
         fullWidth ? styles.fullWidth : null,
+        iconOnly ? styles.iconOnly : null,
         disabled ? styles.muted : null,
       ])}>
-      <Text style={[styles.label, variant === 'primary' ? styles.primaryLabel : styles.quietLabel]}>
-        {label}
-      </Text>
+      <View style={styles.content}>
+        {icon === 'next' ? null : graphic}
+        {iconOnly ? null : <Text style={[styles.label, displayFont, { color: tint }]}>{label}</Text>}
+        {icon === 'next' ? graphic : null}
+      </View>
     </Button>
   );
   return href ? <Link href={href} asChild>{control}</Link> : control;
@@ -49,7 +60,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     minHeight: controls.minTarget,
     minWidth: controls.minTarget,
-    borderRadius: controls.radius,
+    borderRadius: 28,
     paddingHorizontal: spacing.medium,
     paddingVertical: spacing.small,
   },
@@ -57,12 +68,18 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   primary: {
-    backgroundColor: colors.action,
+    backgroundColor: colors.amber,
+    backgroundImage: `linear-gradient(180deg, ${colors.honeyLight}, #FFBC17)`,
+    borderWidth: 1,
+    borderTopColor: '#FFE285',
+    borderColor: '#E5A313',
+    borderBottomWidth: 3,
   },
   outline: {
     backgroundColor: colors.paper,
-    borderColor: colors.action,
+    borderColor: colors.divider,
     borderWidth: 1,
+    borderBottomWidth: 3,
   },
   quiet: {
     paddingHorizontal: spacing.control,
@@ -70,15 +87,13 @@ const styles = StyleSheet.create({
   muted: {
     opacity: 0.8,
   },
+  content: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.small },
+  iconOnly: { paddingHorizontal: spacing.control, alignItems: 'center' },
   label: {
     ...typography.label,
-    fontWeight: '600',
+    fontSize: 18,
+    lineHeight: 23,
+    flexShrink: 1,
     textAlign: 'center',
-  },
-  primaryLabel: {
-    color: colors.canvas,
-  },
-  quietLabel: {
-    color: colors.action,
   },
 });

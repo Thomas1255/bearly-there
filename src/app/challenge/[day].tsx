@@ -9,12 +9,12 @@ import { SaveNotice } from '../../features/prototype/PreferenceFields';
 import { alternateStep, checkInOn, chooseStep, closeStep, isExperience } from '../../features/prototype/progress';
 import { usePrototype } from '../../features/prototype/PrototypeProvider';
 import { StepResult } from '../../features/prototype/StepResult';
-import { colors, controls, spacing } from '../../theme/window-seat';
+import { colors, controls, spacing } from '../../theme/honey';
 
 export default function ChallengeScreen() {
-  const { day } = useLocalSearchParams<{ day: string }>();
+  const { day, easier } = useLocalSearchParams<{ day: string; easier?: string }>();
   const { progress, today, update, saving } = usePrototype();
-  const [previewId, setPreviewId] = useState<ChallengeId | null>(null);
+  const [manualPreview, setPreviewId] = useState<ChallengeId | null>();
   if (!progress) return null;
 
   const step = checkInOn(progress, day);
@@ -30,6 +30,7 @@ export default function ChallengeScreen() {
 
   const challenge = challengeById(step.challengeId);
   const swapId = alternateStep(progress, day);
+  const previewId = manualPreview === undefined && easier === '1' ? challenge.easier : manualPreview;
   const preview = previewId ? challengeById(previewId) : null;
 
   async function confirmPreview(challengeId: ChallengeId) {
@@ -58,7 +59,7 @@ export default function ChallengeScreen() {
         <>
           <View style={styles.actions}>
             {challenge.easier ? (
-              <ActionButton label="Make it smaller" variant="outline" disabled={saving}
+              <ActionButton label="Make It Easier" icon="easier" variant="outline" disabled={saving}
                 onPress={() => setPreviewId(challenge.easier ?? null)} />
             ) : null}
             {swapId ? (
@@ -72,7 +73,7 @@ export default function ChallengeScreen() {
             <Heading section>When you’re back</Heading>
             <BodyText tone="muted">Put your phone down and try it when it feels right. This step will be here when you return.</BodyText>
             <View style={styles.actions}>
-              <ActionButton label="I did it" variant="outline" disabled={saving}
+              <ActionButton label="I Did It!" icon="check" disabled={saving}
                 onPress={() => void update((current) => closeStep(current, day, 'completed'))} />
               <ActionButton label="I tried" variant="outline" disabled={saving}
                 onPress={() => void update((current) => closeStep(current, day, 'attempted'))} />

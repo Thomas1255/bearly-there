@@ -1,13 +1,13 @@
 import Svg, { Circle, Defs, G, LinearGradient, Path, Polygon, Stop } from 'react-native-svg';
 
-import { colors } from '../../theme/window-seat';
+import { colors } from '../../theme/honey';
 import type { Journey } from './fixtures';
 
 const face = '48,3 87,26 87,72 48,95 9,72 9,26';
 const bevel = '48,13 78,31 78,67 48,85 18,67 18,31';
 
 export function MemoryTile({ journey, compact = false }: { journey: Journey; compact?: boolean }) {
-  const fill = journey === 'explore' ? colors.rain : colors.amber;
+  const fill = colors.amber;
   return (
     <Svg viewBox="0 0 96 98" width={compact ? 64 : 116} height={compact ? 65 : 118}
       accessible={false} importantForAccessibility="no">
@@ -18,7 +18,7 @@ export function MemoryTile({ journey, compact = false }: { journey: Journey; com
           <Stop offset="1" stopColor={fill} />
         </LinearGradient>
       </Defs>
-      <Polygon points={face} fill="url(#cell-glass)" stroke={colors.action} strokeWidth={3} />
+      <Polygon points={face} fill="url(#cell-glass)" stroke={colors.honeyEdge} strokeWidth={3} />
       <Polygon points={bevel} fill="none" stroke={colors.paper} strokeWidth={1.5} />
       <G stroke={colors.ink} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round">
         {journey === 'connect' ? (

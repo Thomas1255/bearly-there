@@ -21,9 +21,17 @@ Use Expo Go for SDK 58 on a phone on the same network and scan the terminal QR c
 2. On Today, tap **Make It Easier** and **Use this step**. Close and reopen the app, then open **Return to your step** to check that the solo practice step is still there.
 3. Practice the question, then tap **I Did It!** on Today or inside the step. Add an optional reflection and open **View my honeycomb**. Tap the amber cell to see the practice step and your reflection.
 
-On a separate check-in, **I tried** saves an attempt in the **List** view and earns the same one honey. **Skip today** ends that day's suggestion. Journey and pace changes apply to the next suggestion. The preview stores progress on the current device and offers one Grow and Explore sample alongside Connect.
+On a separate check-in, **I tried** saves an attempt in Hive’s **List** view and earns one honey. **Skip today** ends that day's suggestion. Journey and pace changes apply to the next suggestion. An opened step stays available with its original journey.
 
 On Today, check that the full bear scene and the two main actions are easy to see on your phone. In **Hive**, try **Comb** and **List**, then open the current journey to see the linked steps. In **You**, change the step size and check that it applies to the next suggestion. Repeat the walkthrough with larger text and Reduce Motion enabled.
+
+### Review the seven-step journeys
+
+1. Open **Journeys** and preview **Connect**, **Grow**, and **Explore**. Each map shows seven steps. Check that the activities feel manageable and build on each other.
+2. Complete a step or its smaller version. Check that the journey marks that step complete and Hive adds one memory. Repeated practice can add more memories while a journey step counts once toward the seven.
+3. Start a step, switch journeys, and return to Today. The opened step should still be there. On your next visit on a different day, Today offers a step for the newly selected journey. Switch back later to continue the earlier path.
+
+Today starts with untried steps in order, revisits unfinished ones, and offers repeats after all seven are complete. Tiny Steps and time limits can bring up the smaller version automatically. All progress is saved on the device, including through days away.
 
 ```sh
 npm run lint

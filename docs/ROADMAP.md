@@ -40,6 +40,14 @@ The illustrated redesign follows the owner’s new reference. It adds the sunris
 
 The redesign passed a clean dependency install, lint, type checking, 11 automated tests, and iOS and Android bundle exports. The tests cover the new navigation and completion shortcut as well as reopening a saved easier step. Review the visuals on a phone in Expo Go, including the Today actions on a small screen and the Hive at larger text sizes.
 
-## Phase 4 pending approval
+## Phase 4 challenges and journeys
 
-Expand Connect, Grow, and Explore to seven progressive challenges each, with reviewed easier alternatives. Refine how suggestions, swaps, and difficulty choices work across days and journeys.
+Connect, Grow, and Explore each have seven curated steps and a solo alternative for every step. Today offers untried steps first, returns to unfinished ones, and adapts the suggestion to the chosen comfort and time. Completion of either version counts toward the same step, and each saved memory retains the exact activity. Existing check-ins load under the same IDs and format. The earlier practice question, which was shared across two suggestions, now counts toward the question step.
+
+Lint, TypeScript, 15 automated tests, and Android and iOS bundle exports passed. The tests walk through all seven steps at each pace and exercise late returns, switching, and existing save data.
+
+Review all three maps and the tone of the challenges on a phone before the next phase. The [preview walkthrough](../README.md#review-the-seven-step-journeys) covers smaller steps, switching, and returning on a later day.
+
+## Phase 5 pending approval
+
+Expand the Hive so older memories remain easy to browse as users finish several journeys. Verify that rewards, repeat practice, and history work together across all three paths.

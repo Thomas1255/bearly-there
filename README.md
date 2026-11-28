@@ -47,6 +47,12 @@ Today starts with untried steps in order, revisits unfinished ones, and offers r
 
 Bearly There reads and writes progress on the device. If loading fails, **Try again** attempts to read the existing save. If the app still can’t read that save, **Reset progress** lets you start over after confirming permanent deletion.
 
+### Review the bear’s reactions
+
+- Complete a step on **Today** or from its details. The bear gives a short cheer when the save succeeds. Open the memory in **Hive** and check that the cheer stays with the original save.
+- Return after a full calendar day without a check-in. **Today** greets you and still lets you pick up a previous open step.
+- Enable **Reduce Motion** in your phone’s accessibility settings, reopen the app, and finish a step on an available check-in. The bear shows the same celebration pose with no animation.
+
 ```sh
 npm run lint
 npm run typecheck

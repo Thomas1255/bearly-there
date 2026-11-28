@@ -64,6 +64,14 @@ Lint, TypeScript, 20 automated tests, and Android and iOS bundle exports passed.
 
 Review the cancel and confirm paths on a disposable profile. [Local save walkthrough](../README.md#review-local-saves)
 
-## Phase 7 pending approval
+## Phase 7 bear companion
 
-Refine the bear’s welcome-back and celebration expressions, then review their timing and Reduce Motion behavior on a phone.
+Today pairs the waving bear with a short greeting after a full calendar day without a check-in. An unfinished step remains available with a simple invitation to return to it. The bear has a new raised-paw pose that animates briefly after a completion is saved, with a static pose when Reduce Motion is enabled. Revisiting a saved result keeps the pose still. Attempts receive an acknowledgment and keep their honey reward.
+
+Lint, TypeScript, 22 automated tests, and iOS and Android bundle exports passed. Tests cover both completion paths, opening an older result, the return greeting, and suppressing the cheer animation with Reduce Motion.
+
+Check the greeting and celebration timing on a phone. [Bear reactions walkthrough](../README.md#review-the-bears-reactions)
+
+## Phase 8 pending approval
+
+Review how the step-size presets are explained and applied, then refine them using pilot feedback. Review reminders as an optional feature.

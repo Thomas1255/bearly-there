@@ -10,13 +10,13 @@ Each phase ends with a review and a Git checkpoint. The product owner approves t
 | 3. Core prototype | Use curated local fixtures to walk through onboarding, one Connect challenge, returning after the challenge, and a simple honeycomb reveal. Invite feedback on whether the step is clear and feels achievable before expanding the library. |
 | 4. Challenges and journeys | Implement the remaining paths, reviewed challenge content, and the selection and outcome rules. Exercise easier options, swaps, skips, late returns, and journey switching. |
 | 5. Rewards and honeycomb | Build honey earning and a usable private history with tappable cells and an accessible list. Test repeat actions and confirm that each memory stays linked to the right challenge. |
-| 6. Backend and persistence | Add authentication, migrations, Row Level Security, idempotent rewards, and synced progress. Verify two-device behavior, local dates, account deletion, and account isolation. |
-| 7. Bear companion | Introduce approved bear art and reviewed dialogue. Test celebration, welcome-back behavior, the single MVP cosmetic, and reduced motion. |
+| 6. Local persistence and recovery | Verify local data across upgrades and restarts. Add confirmed reset and document on-device storage. Accounts and cloud sync can be reviewed after the MVP. |
+| 7. Bear companion | Refine the bear’s expressions and motion. Test celebration, welcome-back behavior, and reduced motion. |
 | 8. Personalization | Refine preference controls and selection based on pilot feedback. Consider reminders and broader personalization after the MVP validates the basic loop. |
 | 9. Pilot and polish | Test the full app on both platforms, including varied screen sizes, accessibility settings, missed days, interruptions, and reconnecting. Evaluate whether testers find the real-world steps useful. |
 | 10. Release preparation | Review end-to-end privacy behavior, production builds, store materials, and release documentation. |
 
-The proposed change to the original sequence is to put the smallest useful honeycomb reveal into Phase 3. A local prototype can demonstrate whether the full loop feels worth returning to before we build reward infrastructure. Durable reward state still belongs in the rewards and backend phases.
+The proposed change to the original sequence is to put the smallest useful honeycomb reveal into Phase 3. A local prototype can demonstrate whether the full loop feels worth returning to before we expand the reward and persistence work.
 
 ## Phase 1 decision
 
@@ -36,6 +36,10 @@ During review, check how quickly you can tell what to do, how easy it is to choo
 
 The Phase 3 baseline passed GitHub’s tests, bundle exports, Android debug build, and iOS simulator build. The Today layout follow-up passed lint, type checking, 10 tests, and both local bundle exports. The revised screen still needs a visual check on a phone. [Phase 3 baseline verification](https://github.com/Thomas1255/bearly-there/actions/runs/46072170193)
 
+The illustrated redesign follows the owner’s new reference. It adds the sunrise cover, the three pace presets, Today’s completion shortcut, the tappable Hive, journey paths, and You tab. It uses the existing saved progress and the existing one-honey reward per attempt or completion. Seven-cell progress counts saved completions. The full progressive challenge library is Phase 4 work. [Redesigned preview walkthrough](../README.md#try-the-first-challenge)
+
+The redesign passed a clean dependency install, lint, type checking, 11 automated tests, and iOS and Android bundle exports. The tests cover the new navigation and completion shortcut as well as reopening a saved easier step. Review the visuals on a phone in Expo Go, including the Today actions on a small screen and the Hive at larger text sizes.
+
 ## Phase 4 pending approval
 
-Expand the reviewed challenge library and learning paths. Refine how suggestions, swaps, and difficulty choices work across days and journeys.
+Expand Connect, Grow, and Explore to seven progressive challenges each, with reviewed easier alternatives. Refine how suggestions, swaps, and difficulty choices work across days and journeys.

@@ -17,13 +17,13 @@ Use Expo Go for SDK 58 on a phone on the same network and scan the terminal QR c
 
 ### Try the first challenge
 
-1. On a fresh preview, choose **Connect**, continue with the five-minute default, then select **View challenge** on Today.
-2. Choose **Make it smaller**, then **Use this step**. Close and reopen the app. Choose **Return to your step** and check that the solo practice step is still there.
-3. Practice the question, then choose **I did it**. Add an optional reflection and open **View my honeycomb**. Tap the amber cell to see the practice step and your reflection.
+1. On a fresh preview, tap **Get Started**, choose **Connect**, and select **Tiny Steps**.
+2. On Today, tap **Make It Easier** and **Use this step**. Close and reopen the app, then open **Return to your step** to check that the solo practice step is still there.
+3. Practice the question, then tap **I Did It!** on Today or inside the step. Add an optional reflection and open **View my honeycomb**. Tap the amber cell to see the practice step and your reflection.
 
 On a separate check-in, **I tried** saves an attempt in the **List** view and earns the same one honey. **Skip today** ends that day's suggestion. Journey and pace changes apply to the next suggestion. The preview stores progress on the current device and offers one Grow and Explore sample alongside Connect.
 
-On Today, check that the whole bear scene is visible in a landscape frame. After completing a step, Today shows the challenge title with **View memory**. **Settings** is below the Today content. In **Honeycomb**, tap **Comb** and **List** to try the Reacticx view switcher.
+On Today, check that the full bear scene and the two main actions are easy to see on your phone. In **Hive**, try **Comb** and **List**, then open the current journey to see the linked steps. In **You**, change the step size and check that it applies to the next suggestion. Repeat the walkthrough with larger text and Reduce Motion enabled.
 
 ```sh
 npm run lint
@@ -34,11 +34,11 @@ npx expo export --platform all
 
 GitHub Actions runs these checks and compiles an Android debug build and an unsigned iOS simulator build when app files change on `main`. [Mobile verification workflow](https://github.com/Thomas1255/bearly-there/actions/workflows/verify.yml)
 
-The navigator lives in `src/app`. The shared page layout, navigation link, and Window Seat tokens live in `src/components` and `src/theme`. The preview requires zero environment variables. Keep local environment files out of Git and use `EXPO_PUBLIC_` only for values safe to include in the app bundle. [Expo environment variables](https://docs.expo.dev/guides/environment-variables/)
+The navigator lives in `src/app`. The shared layout and controls live in `src/components`, and cream, chocolate, and honey colors live in `src/theme/honey.ts`. The preview requires zero environment variables. Keep local environment files out of Git and use `EXPO_PUBLIC_` only for values safe to include in the app bundle. [Expo environment variables](https://docs.expo.dev/guides/environment-variables/)
 
-## Phase 1 design
+## Visual design
 
-Window Seat is the selected art direction. See the [design system](docs/DESIGN_SYSTEM.md#window-seat) and walk through the example challenge in the [first-run wireframes](docs/design/FIRST_RUN.md).
+The frontend follows the owner’s illustrated honey-and-woodland reference. The [design system](docs/DESIGN_SYSTEM.md#illustrated-honey-design) records the current palette, original artwork, and Reacticx controls. The [Window Seat wireframes](docs/design/FIRST_RUN.md) record the earlier prototype.
 
 ## Phase 0 review
 

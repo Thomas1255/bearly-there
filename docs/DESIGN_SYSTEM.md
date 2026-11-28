@@ -1,6 +1,14 @@
 # Bearly There design system
 
-The product owner chose Window Seat in Phase 1. Use it as the visual baseline for the prototype. The [first-run wireframes](design/FIRST_RUN.md) show how the illustration, challenge actions, and honeycomb fit together.
+## Illustrated honey design
+
+The owner’s six-screen mobile reference guides the current frontend. Cream surfaces use `#FBF2E5`, chocolate ink uses `#351A10`, and amber actions use `#FFC525` with a light highlight and a deeper bottom edge. Nunito Black gives headings and controls their rounded shape. Body text uses the platform sans-serif.
+
+The bundled artwork includes the [sunrise welcome](../assets/bear-sunrise.jpg), [woodland hive scene](../assets/hive-clearing.jpg), [Connect bear](../assets/bear-connect.png), [Grow bear](../assets/bear-grow.png), [Explore bear](../assets/bear-explore.png), and [meadow](../assets/hive-meadow.png). These are original illustrations generated for this app from the visual direction in the reference. The honeycomb, icons, copy, and controls render as native components.
+
+The Today card puts the step in view with an immediate completion action and an easier alternative. Hive uses saved completions for filled cells and keeps attempts visible in List. The connected journey map shows starter challenges and highlights the current suggestion. The third path uses **Explore**, the written brief’s name. Pace choices map to the existing saved comfort and time settings. [Nunito font package](https://github.com/expo/google-fonts/tree/main/font-packages/nunito)
+
+The concepts below record Phase 1. The [first-run wireframes](design/FIRST_RUN.md) show the previous Window Seat prototype.
 
 ## Window Seat
 
@@ -32,7 +40,7 @@ The bear is observant and quietly funny. A greeting can be as short as “One qu
 
 ## Draft tokens
 
-Use the Window Seat row as the prototype baseline. Try Instrument Sans for headings and the platform sans-serif for body copy and controls. The other rows record the concept palettes.
+These rows record the original concept palettes and type choices.
 
 | Direction | Canvas | Ink | Secondary text | Primary action | Illustration accent | Candidate typography |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,8 +68,8 @@ Use the canvas color for text on the solid primary action. Calculated flat-color
 
 ## Reacticx controls
 
-- **Button.** The shared action controls use Reacticx’s press-scale motion with Window Seat typography and surfaces. The interactive control keeps its link or button role, supports wrapped labels, and skips scaling when Reduce Motion is on. [Reacticx Button source](https://github.com/rit3zh/reacticx/blob/ca19ee82ee4ae29da5892f97452ec0b60549d65a/src/components/base/button/index.tsx)
-- **Segmented Control.** Honeycomb uses Reacticx’s moving selection indicator for Comb and List. The control measures its available width, uses labeled tabs, and follows the system Reduce Motion preference. [Reacticx Segmented Control source](https://github.com/rit3zh/reacticx/blob/ca19ee82ee4ae29da5892f97452ec0b60549d65a/src/components/organisms/segmented-control/index.tsx)
+- **Button.** The honey-gold actions, journey and pace choices, and hive memory links use Reacticx’s press-scale motion. Controls keep their button, link, or radio role and skip scaling when Reduce Motion is on. [Reacticx Button source](https://github.com/rit3zh/reacticx/blob/ca19ee82ee4ae29da5892f97452ec0b60549d65a/src/components/base/button/index.tsx)
+- **Segmented Control.** Hive uses Reacticx’s moving selection indicator for Comb and List. The control measures its available width, uses labeled tabs, and follows the system Reduce Motion preference. [Reacticx Segmented Control source](https://github.com/rit3zh/reacticx/blob/ca19ee82ee4ae29da5892f97452ec0b60549d65a/src/components/organisms/segmented-control/index.tsx)
 
 The adapted source and [MIT license](../src/components/reacticx/LICENSE) are checked in together.
 
@@ -86,11 +94,11 @@ The boards were created with the built-in image generation tool. Each prompt com
 
 </details>
 
-## Prototype illustration
+## Window Seat prototype illustration
 
-The [Window Seat illustration](../assets/window-seat.png) is bundled with the welcome and Today screens. It was adapted from the approved Window Seat concept board using the built-in image generation tool.
+The [Window Seat illustration](../assets/window-seat.png) appeared on welcome and Today in the earlier prototype. It was adapted from the approved Window Seat concept board using the built-in image generation tool.
 
-Show the illustration inside a width-driven 16:9 frame so the bear’s face and scarf stay in view. On Today, place the greeting above the frame and use a full-width plum action for the next step. Show the completed challenge title and its honeycomb cell when the user returns.
+That design used a width-driven 16:9 frame so the bear’s face and scarf stayed in view. Today placed the greeting above the frame with a full-width plum action for the next step. Returning after a completion showed the challenge title and its honeycomb cell.
 
 <details>
 <summary>Prototype illustration prompt</summary>
